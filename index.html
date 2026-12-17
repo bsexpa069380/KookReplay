@@ -113,6 +113,7 @@
   <!-- Hidden File Inputs -->
   <input id="fileInput" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" multiple class="hidden" />
   <input id="folderInput" type="file" webkitdirectory directory multiple class="hidden" />
+  <input id="replaceFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
 
   <!-- ========================================================= -->
   <!-- 1. STARTUP MODE SELECTION SCREEN                          -->
@@ -140,7 +141,7 @@
       <!-- Two Mode Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
         <!-- Lesson Review Card -->
-        <button id="btnChooseLesson" class="mode-card mode-card-lesson group text-left rounded-2xl border border-accentTeal/40 p-8 sm:p-10 flex flex-col items-center justify-center min-h-[240px] cursor-pointer">
+        <button id="btnChooseLesson" title="進入「上課檢討」模式（預設 8 位學員，快捷鍵 1-8）" class="mode-card mode-card-lesson group text-left rounded-2xl border border-accentTeal/40 p-8 sm:p-10 flex flex-col items-center justify-center min-h-[240px] cursor-pointer">
           <div class="w-14 h-14 rounded-2xl bg-accentTeal/10 border border-accentTeal/30 flex items-center justify-center text-accentTeal mb-5 group-hover:scale-105 transition">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           </div>
@@ -151,7 +152,7 @@
         </button>
 
         <!-- Competition Mode Card -->
-        <button id="btnChooseComp" class="mode-card mode-card-comp group text-left rounded-2xl border border-borderLine p-8 sm:p-10 flex flex-col items-center justify-center min-h-[240px] cursor-pointer">
+        <button id="btnChooseComp" title="進入「比賽模式」（4 位選手：紅/黃/藍/白，快捷鍵 1-4，支援 Next Heat）" class="mode-card mode-card-comp group text-left rounded-2xl border border-borderLine p-8 sm:p-10 flex flex-col items-center justify-center min-h-[240px] cursor-pointer">
           <div class="w-14 h-14 rounded-2xl bg-accentOrange/10 border border-accentOrange/30 flex items-center justify-center text-accentOrange mb-5 group-hover:scale-105 transition">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           </div>
@@ -177,7 +178,7 @@
     <header class="h-12 shrink-0 bg-bgPanel border-b border-borderLine px-3 flex items-center justify-between gap-2">
       <!-- Left: Logo, Mode Switch & File Nav -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="btnBackToMode" title="返回模式選擇頁" class="flex items-center gap-2 shrink-0 px-2 py-1 rounded-lg hover:bg-bgHover transition">
+        <button id="btnBackToMode" title="返回模式選擇頁（保留目前清單與分類）" class="flex items-center gap-2 shrink-0 px-2 py-1 rounded-lg hover:bg-bgHover transition">
           <div class="w-6 h-6 rounded-md bg-accentTeal/15 border border-accentTeal/30 flex items-center justify-center text-accentTeal">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 14c2-4 4-4 6 0s4 4 6 0 4-4 6 0 2 0 2 0"/>
@@ -187,7 +188,7 @@
           <span class="font-bold tracking-tight text-white text-sm">KookReplay</span>
         </button>
 
-        <button id="btnSwitchMode" class="px-2 py-1 rounded-md bg-bgBase hover:bg-bgHover border border-borderLine text-[11px] text-slate-300 hover:text-white shrink-0 transition">
+        <button id="btnSwitchMode" title="切換「上課檢討」或「比賽模式」" class="px-2 py-1 rounded-md bg-bgBase hover:bg-bgHover border border-borderLine text-[11px] text-slate-300 hover:text-white shrink-0 transition">
           切換模式
         </button>
 
@@ -196,7 +197,7 @@
         </span>
 
         <!-- Competition Heat Counter Badge -->
-        <span id="heatBadge" class="hidden items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-accentOrange/15 text-accentOrange border border-accentOrange/40 shrink-0">
+        <span id="heatBadge" title="目前比賽組別（按下 Next Heat 儲存後自動 +1）" class="hidden items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-accentOrange/15 text-accentOrange border border-accentOrange/40 shrink-0">
           Heat 1
         </span>
 
@@ -204,11 +205,11 @@
 
         <!-- Prev / Index / Next -->
         <div class="flex items-center gap-1 shrink-0 bg-bgBase/80 border border-borderLine rounded-lg px-1.5 py-0.5">
-          <button id="btnPrevVideo" title="上一支影片 (↑)" class="p-1 text-slate-400 hover:text-white rounded transition">
+          <button id="btnPrevVideo" title="上一支影片（快捷鍵：↑）" class="p-1 text-slate-400 hover:text-white rounded transition">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <span id="videoCounter" class="text-xs font-mono text-slate-300 px-1.5 min-w-[44px] text-center">0 / 0</span>
-          <button id="btnNextVideo" title="下一支影片 (↓)" class="p-1 text-slate-400 hover:text-white rounded transition">
+          <span id="videoCounter" title="目前影片序號 / 總數" class="text-xs font-mono text-slate-300 px-1.5 min-w-[44px] text-center">0 / 0</span>
+          <button id="btnNextVideo" title="下一支影片（快捷鍵：↓）" class="p-1 text-slate-400 hover:text-white rounded transition">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
@@ -222,7 +223,7 @@
 
       <!-- Right: FPS, Zoom, Snapshot, Next Heat / Export -->
       <div class="flex items-center gap-2 shrink-0">
-        <div class="hidden sm:flex items-center gap-1.5 bg-bgBase border border-borderLine rounded-lg px-2 py-1">
+        <div title="設定逐格影格率（影響 F 影格編號與逐格跳轉步進）" class="hidden sm:flex items-center gap-1.5 bg-bgBase border border-borderLine rounded-lg px-2 py-1">
           <span class="text-[11px] text-slate-400">FPS</span>
           <select id="fpsSelect" class="bg-transparent text-xs font-mono text-white focus:outline-none cursor-pointer">
             <option value="30" class="bg-bgPanel">30</option>
@@ -231,24 +232,25 @@
           </select>
         </div>
 
-        <button id="btnResetZoom" title="重設畫面縮放 (100%)" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-bgBase hover:bg-bgHover border border-borderLine rounded-lg transition">
+        <!-- Enhancement 1: Full Reset Zoom (100% + center pan) -->
+        <button id="btnResetZoom" title="全部重置縮放：恢復 100% 大小並置中畫面（快捷鍵：0 或 Esc）" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-bgBase hover:bg-bgHover border border-borderLine rounded-lg transition">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
           <span id="zoomLabel" class="font-mono">100%</span>
         </button>
 
-        <button id="btnSnapshot" title="下載含標註的目前畫面 PNG" class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:text-white bg-bgBase hover:bg-bgHover border border-borderLine rounded-lg transition">
+        <button id="btnSnapshot" title="下載含標註的目前畫面 PNG（快捷鍵：C）" class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:text-white bg-bgBase hover:bg-bgHover border border-borderLine rounded-lg transition">
           <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           <span class="hidden sm:inline">快照</span>
         </button>
 
         <!-- Competition Mode: Next Heat Button -->
-        <button id="btnNextHeatTop" class="hidden items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-bgBase bg-accentOrange hover:bg-accentOrangeHover rounded-lg transition shadow-sm">
+        <button id="btnNextHeatTop" title="將目前已分類影片複製到 heat (x) 資料夾，完成後 x + 1 進入下一組" class="hidden items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-bgBase bg-accentOrange hover:bg-accentOrangeHover rounded-lg transition shadow-sm">
           <span>Next Heat</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
 
         <!-- Lesson Mode: Export Button -->
-        <button id="btnOpenExportTop" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-bgBase bg-accentTeal hover:bg-accentTealDark rounded-lg transition shadow-sm">
+        <button id="btnOpenExportTop" title="依學員名稱建立資料夾並複製影片副本" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-bgBase bg-accentTeal hover:bg-accentTealDark rounded-lg transition shadow-sm">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           <span>整理匯出</span>
         </button>
@@ -260,37 +262,37 @@
 
       <!-- Left Vertical Drawing Toolbar -->
       <aside class="w-14 sm:w-16 shrink-0 bg-bgPanel border-r border-borderLine flex flex-col items-center py-2.5 gap-1.5 overflow-y-auto">
-        <button data-tool="select" class="tool-btn active w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="選取/平移畫面 (滾輪可縮放)">
+        <button data-tool="select" class="tool-btn active w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="選取 / 平移畫面（快捷鍵：V）· 滾輪縮放、拖曳平移">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
           <span class="text-[10px] leading-none">選取</span>
         </button>
 
-        <button data-tool="brush" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="自由筆刷">
+        <button data-tool="brush" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="自由筆刷（快捷鍵：B）· 按住滑鼠左鍵自由畫線">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
           <span class="text-[10px] leading-none">筆刷</span>
         </button>
 
-        <button data-tool="line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="直線">
+        <button data-tool="line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="直線標註（快捷鍵：L）· 拖曳起點至終點">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/></svg>
           <span class="text-[10px] leading-none">直線</span>
         </button>
 
-        <button data-tool="arrow" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="箭頭">
+        <button data-tool="arrow" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="箭頭標註（快捷鍵：A）· 拖曳標示浪壁路線或重心方向">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="10 5 19 5 19 14"/></svg>
           <span class="text-[10px] leading-none">箭頭</span>
         </button>
 
-        <button data-tool="angle" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="量角器 (依序點擊 3 點測量角度)">
+        <button data-tool="angle" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="量角器（快捷鍵：G）· 依序點擊 3 點測量角度（第 2 點為頂點）">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16"/><path d="M4 19L16 5"/><path d="M9 19a5 5 0 0 0-1.5-3.6"/></svg>
           <span class="text-[10px] leading-none">量角</span>
         </button>
 
-        <button data-tool="h-line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="水平參考線">
+        <button data-tool="h-line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="水平參考線（快捷鍵：H）· 點擊畫面放置水平基準線">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><path d="M8 8l-4 4 4 4" opacity="0.4"/></svg>
           <span class="text-[10px] leading-none">水平</span>
         </button>
 
-        <button data-tool="v-line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="垂直參考線">
+        <button data-tool="v-line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="垂直參考線（快捷鍵：D）· 點擊畫面放置垂直基準線">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><path d="M8 8l4-4 4 4" opacity="0.4"/></svg>
           <span class="text-[10px] leading-none">垂直</span>
         </button>
@@ -299,18 +301,18 @@
 
         <!-- Color Swatches -->
         <div class="grid grid-cols-2 gap-1.5 py-1">
-          <button data-color="#facc15" class="color-btn w-4 h-4 rounded-full bg-[#facc15] ring-2 ring-white ring-offset-2 ring-offset-bgPanel" title="黃色"></button>
-          <button data-color="#ef4444" class="color-btn w-4 h-4 rounded-full bg-[#ef4444] opacity-75 hover:opacity-100" title="紅色"></button>
-          <button data-color="#22c55e" class="color-btn w-4 h-4 rounded-full bg-[#22c55e] opacity-75 hover:opacity-100" title="綠色"></button>
-          <button data-color="#3b82f6" class="color-btn w-4 h-4 rounded-full bg-[#3b82f6] opacity-75 hover:opacity-100" title="藍色"></button>
-          <button data-color="#ffffff" class="color-btn w-4 h-4 rounded-full bg-[#ffffff] opacity-75 hover:opacity-100 col-span-2 mx-auto" title="白色"></button>
+          <button data-color="#facc15" class="color-btn w-4 h-4 rounded-full bg-[#facc15] ring-2 ring-white ring-offset-2 ring-offset-bgPanel" title="畫筆顏色：黃色"></button>
+          <button data-color="#ef4444" class="color-btn w-4 h-4 rounded-full bg-[#ef4444] opacity-75 hover:opacity-100" title="畫筆顏色：紅色"></button>
+          <button data-color="#22c55e" class="color-btn w-4 h-4 rounded-full bg-[#22c55e] opacity-75 hover:opacity-100" title="畫筆顏色：綠色"></button>
+          <button data-color="#3b82f6" class="color-btn w-4 h-4 rounded-full bg-[#3b82f6] opacity-75 hover:opacity-100" title="畫筆顏色：藍色"></button>
+          <button data-color="#ffffff" class="color-btn w-4 h-4 rounded-full bg-[#ffffff] opacity-75 hover:opacity-100 col-span-2 mx-auto" title="畫筆顏色：白色"></button>
         </div>
 
         <div class="w-8 h-px bg-borderLine my-1"></div>
 
         <!-- Undo / Clear -->
-        <button id="btnUndo" class="w-11 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-bgHover transition" title="復原上一筆標註">復原</button>
-        <button id="btnClear" class="w-11 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-red-400 hover:bg-bgHover transition" title="清除目前所有標註">清除</button>
+        <button id="btnUndo" class="w-11 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-bgHover transition" title="復原上一筆標註（快捷鍵：Z 或 Ctrl/Cmd+Z）">復原</button>
+        <button id="btnClear" class="w-11 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-red-400 hover:bg-bgHover transition" title="清除目前影片所有標註">清除</button>
 
         <div class="mt-auto text-center pt-2">
           <div class="text-[10px] text-slate-500">標註數</div>
@@ -320,6 +322,12 @@
 
       <!-- Center Main Viewport -->
       <main id="dropZone" class="flex-1 relative bg-[#070d0f] overflow-hidden flex items-center justify-center">
+        <!-- Enhancement 2: Floating Expand Button when Playlist is Collapsed -->
+        <button id="btnExpandPlaylistFloating" title="展開右側影片清單（快捷鍵：E）" class="hidden fixed right-3 top-16 z-20 px-3 py-2 rounded-xl bg-bgPanel/95 hover:bg-bgHover border border-accentTeal/40 text-accentTeal text-xs font-semibold shadow-xl items-center gap-1.5 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>展開清單</span>
+        </button>
+
         <!-- Zoom/Pan Transform Container -->
         <div id="viewportTransform" class="relative w-full h-full flex items-center justify-center origin-center will-change-transform">
           <video id="videoPlayer" class="max-w-full max-h-full hidden rounded shadow-2xl" playsinline></video>
@@ -334,20 +342,20 @@
             </div>
             <h2 class="text-lg font-bold text-white mb-1.5">開啟影片開始檢視與分類</h2>
             <p class="text-xs text-slate-400 mb-6 leading-relaxed">
-              可直接拖曳多個 MP4 檔案至此視窗，或點擊下方按鈕選取本機影片資料夾。所有影片僅於本機瀏覽器處理，不會上傳至伺服器。
+              可直接拖曳多個 MP4 檔案至此視窗，或點擊下方按鈕選取本機影片資料夾（自動略過 macOS <span class="font-mono text-slate-300">._</span> 隱藏檔）。所有影片僅於本機瀏覽器處理，不會上傳。
             </p>
             <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
-              <button id="btnSelectFolderEmpty" class="px-4 py-2.5 rounded-xl bg-accentTeal hover:bg-accentTealDark text-bgBase font-semibold text-xs transition flex items-center justify-center gap-2">
+              <button id="btnSelectFolderEmpty" title="選取整個本機影片資料夾" class="px-4 py-2.5 rounded-xl bg-accentTeal hover:bg-accentTealDark text-bgBase font-semibold text-xs transition flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                 開啟影片資料夾
               </button>
-              <button id="btnSelectFilesEmpty" class="px-4 py-2.5 rounded-xl bg-bgBase hover:bg-bgHover border border-borderLine text-slate-200 font-medium text-xs transition flex items-center justify-center gap-2">
+              <button id="btnSelectFilesEmpty" title="挑選一或多個 MP4 / MOV / WebM 影片檔案" class="px-4 py-2.5 rounded-xl bg-bgBase hover:bg-bgHover border border-borderLine text-slate-200 font-medium text-xs transition flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 選擇 MP4 影片
               </button>
             </div>
-            <div id="emptyShortcutHint" class="mt-5 text-[11px] text-slate-500">
-              快捷鍵：空白鍵播放/暫停 · <span class="text-slate-300 font-mono">1-8</span> 快速標記學員 · 滾輪縮放畫面
+            <div id="emptyShortcutHint" class="mt-5 text-[11px] text-slate-500 leading-relaxed">
+              快捷鍵：<span class="text-slate-300 font-mono">Space</span> 播放/暫停 · <span class="text-slate-300 font-mono">←/→</span> 逐格 · <span class="text-slate-300 font-mono">1-8</span> 分類 · <span class="text-slate-300 font-mono">0</span> 重置縮放 · 滾輪縮放
             </div>
           </div>
         </div>
@@ -364,17 +372,31 @@
       </main>
 
       <!-- Right Sidebar (Video Playlist) -->
-      <aside class="w-64 lg:w-72 shrink-0 bg-bgPanel border-l border-borderLine flex flex-col min-h-0">
+      <aside id="playlistSidebar" class="w-64 lg:w-72 shrink-0 bg-bgPanel border-l border-borderLine flex flex-col min-h-0 transition-all duration-200">
         <!-- Header -->
         <div class="p-3 border-b border-borderLine">
-          <div class="flex items-center justify-between mb-1">
-            <h3 class="text-sm font-bold text-white">影片清單</h3>
-            <button id="btnAddMoreVideos" title="新增更多影片" class="w-7 h-7 rounded-lg hover:bg-bgHover text-slate-300 hover:text-white flex items-center justify-center transition">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <h3 class="text-sm font-bold text-white truncate">影片清單</h3>
+            <div class="flex items-center gap-0.5 shrink-0">
+              <!-- Enhancement 3: Change Folder & Clear Playlist Buttons -->
+              <button id="btnChangeFolder" title="更換資料夾（清空目前清單並重新選取資料夾）" class="px-1.5 py-1 rounded-lg hover:bg-bgHover text-[11px] text-accentTeal hover:text-white flex items-center gap-1 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>換資料夾</span>
+              </button>
+              <button id="btnClearPlaylist" title="清空目前影片清單" class="w-7 h-7 rounded-lg hover:bg-bgHover text-slate-400 hover:text-red-400 flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+              <button id="btnAddMoreVideos" title="追加更多影片檔案" class="w-7 h-7 rounded-lg hover:bg-bgHover text-slate-300 hover:text-white flex items-center justify-center transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <!-- Enhancement 2: Collapse Right Sidebar Button -->
+              <button id="btnCollapsePlaylist" title="收合右側影片清單以放大檢視區（快捷鍵：E）" class="w-7 h-7 rounded-lg hover:bg-bgHover text-slate-400 hover:text-white flex items-center justify-center transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
           </div>
           <div id="playlistStats" class="text-[11px] text-slate-400 mb-2">0 支影片 · 已分類 0</div>
-          <select id="sortSelect" class="w-full bg-bgBase border border-borderLine rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-accentTeal cursor-pointer">
+          <select id="sortSelect" title="選擇影片排序方式" class="w-full bg-bgBase border border-borderLine rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-accentTeal cursor-pointer">
             <option value="name">檔名排序 ↑</option>
             <option value="date">修改時間 ↑</option>
             <option value="date-desc">修改時間 ↓</option>
@@ -389,11 +411,11 @@
         <!-- Bottom Action Button -->
         <div class="p-3 border-t border-borderLine bg-bgPanel space-y-2">
           <!-- Competition Mode Side Next Heat Button -->
-          <button id="btnNextHeatSide" class="hidden w-full py-2.5 px-3 rounded-xl bg-accentOrange hover:bg-accentOrangeHover text-bgBase font-bold text-xs items-center justify-center gap-2 transition shadow">
+          <button id="btnNextHeatSide" title="將目前分類影片存入 heat (x) 資料夾，完成後 x + 1 進入下一組" class="hidden w-full py-2.5 px-3 rounded-xl bg-accentOrange hover:bg-accentOrangeHover text-bgBase font-bold text-xs items-center justify-center gap-2 transition shadow">
             <span>Next Heat (儲存並進入下一組)</span>
           </button>
 
-          <button id="btnOpenExportSide" class="w-full py-2.5 px-3 rounded-xl bg-accentTeal/15 hover:bg-accentTeal/25 border border-accentTeal/40 text-accentTeal font-semibold text-xs flex items-center justify-center gap-2 transition">
+          <button id="btnOpenExportSide" title="依分類名稱建立資料夾並複製影片副本" class="w-full py-2.5 px-3 rounded-xl bg-accentTeal/15 hover:bg-accentTeal/25 border border-accentTeal/40 text-accentTeal font-semibold text-xs flex items-center justify-center gap-2 transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>
             整理並匯出副本
           </button>
@@ -406,14 +428,14 @@
       <!-- Timeline Row -->
       <div class="flex items-center gap-3">
         <div class="text-left min-w-[70px]">
-          <div id="currentTime" class="text-xs font-mono text-white font-semibold leading-tight">00:00.0</div>
-          <div id="currentFrame" class="text-[10px] font-mono text-slate-500 leading-tight">F 000000</div>
+          <div id="currentTime" title="目前播放時間" class="text-xs font-mono text-white font-semibold leading-tight">00:00.0</div>
+          <div id="currentFrame" title="目前影格編號" class="text-[10px] font-mono text-slate-500 leading-tight">F 000000</div>
         </div>
         <div class="flex-1 relative flex items-center">
-          <input id="timelineSlider" type="range" min="0" max="100" step="0.001" value="0" class="timeline-slider w-full" />
+          <input id="timelineSlider" title="拖曳時間軸跳轉畫面" type="range" min="0" max="100" step="0.001" value="0" class="timeline-slider w-full" />
         </div>
         <div class="text-right min-w-[70px]">
-          <div id="totalDuration" class="text-xs font-mono text-slate-300 leading-tight">00:00.0</div>
+          <div id="totalDuration" title="影片總時長" class="text-xs font-mono text-slate-300 leading-tight">00:00.0</div>
           <div class="text-[10px] text-slate-500 leading-tight">總長</div>
         </div>
       </div>
@@ -421,39 +443,39 @@
       <!-- Playback & Speed & A-B Loop Row -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5">
-          <button id="btnBack10" class="px-2 py-1 rounded-lg text-[11px] font-mono text-slate-300 hover:text-white hover:bg-bgHover border border-transparent hover:border-borderLine transition">-10格</button>
-          <button id="btnPrevFrame" title="上一格 (←)" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-bgHover transition">
+          <button id="btnBack10" title="倒退 10 格（快捷鍵：Shift + ←）" class="px-2 py-1 rounded-lg text-[11px] font-mono text-slate-300 hover:text-white hover:bg-bgHover border border-transparent hover:border-borderLine transition">-10格</button>
+          <button id="btnPrevFrame" title="上一格（快捷鍵：←）" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-bgHover transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
           </button>
-          <button id="btnPlayPause" title="播放/暫停 (Space)" class="w-10 h-8 rounded-lg bg-accentOrange hover:bg-accentOrangeHover text-bgBase flex items-center justify-center shadow transition">
+          <button id="btnPlayPause" title="播放 / 暫停（快捷鍵：Space）" class="w-10 h-8 rounded-lg bg-accentOrange hover:bg-accentOrangeHover text-bgBase flex items-center justify-center shadow transition">
             <svg id="iconPlay" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <svg id="iconPause" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </button>
-          <button id="btnNextFrame" title="下一格 (→)" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-bgHover transition">
+          <button id="btnNextFrame" title="下一格（快捷鍵：→）" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-bgHover transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
           </button>
-          <button id="btnFwd10" class="px-2 py-1 rounded-lg text-[11px] font-mono text-slate-300 hover:text-white hover:bg-bgHover border border-transparent hover:border-borderLine transition">+10格</button>
-          <button id="btnMute" title="靜音切換" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-bgHover transition ml-1">
+          <button id="btnFwd10" title="前進 10 格（快捷鍵：Shift + →）" class="px-2 py-1 rounded-lg text-[11px] font-mono text-slate-300 hover:text-white hover:bg-bgHover border border-transparent hover:border-borderLine transition">+10格</button>
+          <button id="btnMute" title="靜音 / 取消靜音（快捷鍵：M）" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-bgHover transition ml-1">
             <svg id="iconVolOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
             <svg id="iconVolOff" class="w-4 h-4 hidden text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
           </button>
         </div>
 
         <!-- Speed Selector Pills -->
-        <div class="flex items-center gap-1 bg-bgBase border border-borderLine rounded-lg p-0.5">
-          <button data-speed="0.1" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">0.1×</button>
-          <button data-speed="0.25" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">0.25×</button>
-          <button data-speed="0.5" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">0.5×</button>
-          <button data-speed="1" class="speed-btn active px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">1×</button>
-          <button data-speed="2" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">2×</button>
+        <div title="調整播放倍速" class="flex items-center gap-1 bg-bgBase border border-borderLine rounded-lg p-0.5">
+          <button data-speed="0.1" title="0.1× 超慢速播放" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">0.1×</button>
+          <button data-speed="0.25" title="0.25× 慢速播放" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">0.25×</button>
+          <button data-speed="0.5" title="0.5× 半速播放" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">0.5×</button>
+          <button data-speed="1" title="1× 正常速度" class="speed-btn active px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">1×</button>
+          <button data-speed="2" title="2× 兩倍快轉" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">2×</button>
         </div>
 
         <!-- A-B Loop Controls -->
         <div class="hidden md:flex items-center gap-1.5 text-[11px] font-mono">
-          <button id="btnSetIn" class="px-2 py-1 rounded bg-bgBase hover:bg-bgHover border border-borderLine text-slate-300 transition" title="設定起點 I">I <span id="labelIn" class="text-slate-500">--:--.-</span></button>
-          <button id="btnSetOut" class="px-2 py-1 rounded bg-bgBase hover:bg-bgHover border border-borderLine text-slate-300 transition" title="設定終點 O">O <span id="labelOut" class="text-slate-500">--:--.-</span></button>
-          <button id="btnToggleAB" class="px-2 py-1 rounded bg-bgBase hover:bg-bgHover border border-borderLine text-slate-400 transition">A-B</button>
-          <button id="btnClearAB" class="px-2 py-1 rounded hover:bg-bgHover text-slate-400 hover:text-white transition">清除</button>
+          <button id="btnSetIn" class="px-2 py-1 rounded bg-bgBase hover:bg-bgHover border border-borderLine text-slate-300 transition" title="設定 A-B 循環起點（快捷鍵：I）">I <span id="labelIn" class="text-slate-500">--:--.-</span></button>
+          <button id="btnSetOut" class="px-2 py-1 rounded bg-bgBase hover:bg-bgHover border border-borderLine text-slate-300 transition" title="設定 A-B 循環終點（快捷鍵：O）">O <span id="labelOut" class="text-slate-500">--:--.-</span></button>
+          <button id="btnToggleAB" title="啟用 / 關閉 A-B 區間循環（快捷鍵：P）" class="px-2 py-1 rounded bg-bgBase hover:bg-bgHover border border-borderLine text-slate-400 transition">A-B</button>
+          <button id="btnClearAB" title="清除 A-B 循環點" class="px-2 py-1 rounded hover:bg-bgHover text-slate-400 hover:text-white transition">清除</button>
         </div>
       </div>
 
@@ -461,7 +483,7 @@
       <div class="flex items-center gap-2 pt-1 border-t border-borderLine/70 overflow-x-auto">
         <div class="flex items-center gap-1.5 shrink-0 pr-1">
           <span id="roleLabel" class="text-xs font-semibold text-slate-400">學員</span>
-          <button id="btnEditStudents" title="自訂名稱與顏色" class="p-1 rounded-md bg-bgBase hover:bg-bgHover border border-borderLine text-slate-400 hover:text-accentTeal transition">
+          <button id="btnEditStudents" title="自訂名稱與顏色（也會同步作為匯出資料夾名稱）" class="p-1 rounded-md bg-bgBase hover:bg-bgHover border border-borderLine text-slate-400 hover:text-accentTeal transition">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </button>
         </div>
@@ -471,13 +493,13 @@
 
         <!-- Quick Status Buttons -->
         <div class="flex items-center gap-1.5 shrink-0 pl-2 border-l border-borderLine">
-          <button id="btnStatusStar" title="標記為重點 (S)" class="px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-bgHover border border-borderLine text-xs text-slate-300 flex items-center gap-1 transition">
+          <button id="btnStatusStar" title="標記為重點（快捷鍵：S）" class="px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-bgHover border border-borderLine text-xs text-slate-300 flex items-center gap-1 transition">
             <span>★</span><span>重點</span><span class="text-[10px] font-mono text-slate-500 ml-0.5">S</span>
           </button>
-          <button id="btnStatusReject" title="標記為淘汰 (X)" class="px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-bgHover border border-borderLine text-xs text-slate-300 flex items-center gap-1 transition">
+          <button id="btnStatusReject" title="標記為淘汰（快捷鍵：X）" class="px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-bgHover border border-borderLine text-xs text-slate-300 flex items-center gap-1 transition">
             <span>淘汰</span><span class="text-[10px] font-mono text-slate-500 ml-0.5">X</span>
           </button>
-          <button id="btnStatusKeep" title="標記為保留" class="px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-bgHover border border-borderLine text-xs text-accentTeal flex items-center gap-1 transition">
+          <button id="btnStatusKeep" title="標記為保留（快捷鍵：K）" class="px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-bgHover border border-borderLine text-xs text-accentTeal flex items-center gap-1 transition">
             <span>保留</span>
           </button>
         </div>
@@ -493,7 +515,7 @@
           <h3 id="studentModalTitle" class="text-sm font-bold text-white">自訂學員名稱與資料夾</h3>
           <p class="text-[11px] text-slate-400 mt-0.5">修改後將自動儲存於瀏覽器，匯出複製時會同步建立對應名稱的資料夾。</p>
         </div>
-        <button id="btnCloseStudentModal" class="text-slate-400 hover:text-white p-1">✕</button>
+        <button id="btnCloseStudentModal" title="關閉視窗" class="text-slate-400 hover:text-white p-1">✕</button>
       </div>
       <div id="studentEditorList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
       <div class="px-5 py-3 border-t border-borderLine flex items-center justify-between bg-bgBase/50">
@@ -514,7 +536,7 @@
           <h3 id="exportModalTitle" class="text-sm font-bold text-white">整理並複製影片副本到資料夾</h3>
           <p id="exportModalDesc" class="text-[11px] text-slate-400 mt-0.5">保留原始記憶卡檔案，依分類複製副本至您指定的目的資料夾。</p>
         </div>
-        <button id="btnCloseExportModal" class="text-slate-400 hover:text-white p-1">✕</button>
+        <button id="btnCloseExportModal" title="關閉視窗" class="text-slate-400 hover:text-white p-1">✕</button>
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4">
@@ -598,6 +620,8 @@
     let abIn = null;
     let abOut = null;
     let abEnabled = false;
+    let isPlaylistCollapsed = false;
+    let pendingReplaceFolder = false;
 
     // Drawing & Viewport State
     let currentTool = 'select';
@@ -616,12 +640,15 @@
     const appWorkspace = document.getElementById('appWorkspace');
     const fileInput = document.getElementById('fileInput');
     const folderInput = document.getElementById('folderInput');
+    const replaceFolderInput = document.getElementById('replaceFolderInput');
     const videoPlayer = document.getElementById('videoPlayer');
     const drawCanvas = document.getElementById('drawCanvas');
     const ctx = drawCanvas.getContext('2d');
     const viewportTransform = document.getElementById('viewportTransform');
     const emptyState = document.getElementById('emptyState');
     const dropZone = document.getElementById('dropZone');
+    const playlistSidebar = document.getElementById('playlistSidebar');
+    const btnExpandPlaylistFloating = document.getElementById('btnExpandPlaylistFloating');
     const playlistContainer = document.getElementById('playlistContainer');
     const studentBar = document.getElementById('studentBar');
     const timelineSlider = document.getElementById('timelineSlider');
@@ -670,8 +697,8 @@
       document.getElementById('btnOpenExportTop').classList.toggle('hidden', isComp);
       document.getElementById('roleLabel').textContent = isComp ? '選手' : '學員';
       document.getElementById('emptyShortcutHint').innerHTML = isComp
-        ? `快捷鍵：空白鍵播放/暫停 · <span class="text-slate-300 font-mono">1-4</span> 快速標記選手 · 滾輪縮放畫面`
-        : `快捷鍵：空白鍵播放/暫停 · <span class="text-slate-300 font-mono">1-8</span> 快速標記學員 · 滾輪縮放畫面`;
+        ? `快捷鍵：<span class="text-slate-300 font-mono">Space</span> 播放/暫停 · <span class="text-slate-300 font-mono">←/→</span> 逐格 · <span class="text-slate-300 font-mono">1-4</span> 標記選手 · <span class="text-slate-300 font-mono">0</span> 重置縮放 · 滾輪縮放`
+        : `快捷鍵：<span class="text-slate-300 font-mono">Space</span> 播放/暫停 · <span class="text-slate-300 font-mono">←/→</span> 逐格 · <span class="text-slate-300 font-mono">1-8</span> 標記學員 · <span class="text-slate-300 font-mono">0</span> 重置縮放 · 滾輪縮放`;
 
       renderStudentBar();
       renderPlaylist();
@@ -708,23 +735,90 @@
       return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     }
 
-    // Load Video Files
+    // Enhancement 4: Eagerly probe video duration so every playlist item shows its duration
+    function probeVideoDuration(videoItem) {
+      try {
+        const probe = document.createElement('video');
+        probe.preload = 'metadata';
+        probe.muted = true;
+        probe.src = videoItem.url;
+        probe.addEventListener('loadedmetadata', () => {
+          if (isFinite(probe.duration) && probe.duration > 0) {
+            videoItem.duration = probe.duration;
+            renderPlaylist();
+          }
+          probe.removeAttribute('src');
+          probe.load();
+        }, { once: true });
+        probe.addEventListener('error', () => {
+          probe.removeAttribute('src');
+          probe.load();
+        }, { once: true });
+      } catch (e) {}
+    }
+
+    // Enhancement 3: Clear current playlist cleanly and revoke object URLs
+    function clearPlaylist(silent = false) {
+      videoPlayer.pause();
+      videoPlayer.removeAttribute('src');
+      videoPlayer.load();
+      videoPlayer.classList.add('hidden');
+      drawCanvas.classList.add('hidden');
+      emptyState.classList.remove('hidden');
+
+      videos.forEach(v => {
+        try { URL.revokeObjectURL(v.url); } catch (e) {}
+      });
+      videos = [];
+      currentIndex = -1;
+      abIn = null;
+      abOut = null;
+      abEnabled = false;
+      updateABLabels();
+      anglePoints = [];
+      currentStroke = null;
+      isDrawing = false;
+      resetZoom();
+
+      document.getElementById('currentFileName').textContent = '尚未載入影片';
+      document.getElementById('currentFileMeta').textContent = '';
+      document.getElementById('currentTime').textContent = '00:00.0';
+      document.getElementById('currentFrame').textContent = 'F 000000';
+      document.getElementById('totalDuration').textContent = '00:00.0';
+      timelineSlider.value = 0;
+
+      renderPlaylist();
+      renderStudentBar();
+      updateStatusButtons();
+      redrawCanvas();
+      if (!silent) showToast('已清空影片清單');
+    }
+
+    // Load Video Files (skipping macOS ._ resource files)
     function addFiles(fileList) {
-      const accepted = Array.from(fileList).filter(f =>
-        f.type.startsWith('video/') || /\.(mp4|mov|webm|m4v|mkv)$/i.test(f.name)
+      const allFiles = Array.from(fileList || []);
+      const skippedMac = allFiles.filter(f => f.name.startsWith('._') || f.name === '.DS_Store').length;
+      const accepted = allFiles.filter(f =>
+        !f.name.startsWith('._') &&
+        f.name !== '.DS_Store' &&
+        (f.type.startsWith('video/') || /\.(mp4|mov|webm|m4v|mkv)$/i.test(f.name))
       );
+
       if (!accepted.length) {
-        showToast('找不到支援的影片檔案（請選擇 MP4 / MOV / WebM）');
+        showToast(skippedMac > 0
+          ? `已略過 ${skippedMac} 個 macOS 隱藏檔（._），但找不到可播放的影片`
+          : '找不到支援的影片檔案（請選擇 MP4 / MOV / WebM）');
         return;
       }
 
       const existingKeys = new Set(videos.map(v => `${v.name}_${v.size}_${v.lastModified}`));
       let addedCount = 0;
+      const newlyAdded = [];
 
       for (const file of accepted) {
         const key = `${file.name}_${file.size}_${file.lastModified}`;
         if (existingKeys.has(key)) continue;
-        videos.push({
+        const item = {
           id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()),
           file,
           url: URL.createObjectURL(file),
@@ -735,15 +829,20 @@
           students: [],
           status: null,
           drawings: []
-        });
+        };
+        videos.push(item);
+        newlyAdded.push(item);
         addedCount++;
       }
 
       if (addedCount > 0) {
         sortVideos(document.getElementById('sortSelect').value);
+        newlyAdded.forEach(probeVideoDuration);
         if (currentIndex === -1) selectVideo(0);
         else renderPlaylist();
-        showToast(`已載入 ${addedCount} 支影片`);
+        showToast(skippedMac > 0
+          ? `已載入 ${addedCount} 支影片（已自動略過 ${skippedMac} 個 ._ 檔）`
+          : `已載入 ${addedCount} 支影片`);
       }
     }
 
@@ -780,7 +879,9 @@
       resetZoom();
 
       document.getElementById('currentFileName').textContent = v.name;
-      document.getElementById('currentFileMeta').textContent = formatBytes(v.size);
+      document.getElementById('currentFileMeta').textContent =
+        (v.duration > 0 ? `${formatTime(v.duration)} · ` : '') + formatBytes(v.size);
+      document.getElementById('totalDuration').textContent = v.duration > 0 ? formatTime(v.duration) : '00:00.0';
       document.getElementById('videoCounter').textContent = `${currentIndex + 1} / ${videos.length}`;
 
       renderPlaylist();
@@ -789,6 +890,7 @@
       redrawCanvas();
     }
 
+    // Enhancement 4: Render duration badge for each video item in playlist
     function renderPlaylist() {
       const classified = videos.filter(v => v.students.length > 0 || v.status).length;
       document.getElementById('playlistStats').textContent = `${videos.length} 支影片 · 已分類 ${classified}`;
@@ -801,6 +903,7 @@
 
       playlistContainer.innerHTML = videos.map((v, idx) => {
         const isActive = idx === currentIndex;
+        const durationText = v.duration > 0 ? formatTime(v.duration) : '--:--.-';
         const tagsHtml = v.students.map(sid => {
           const st = students.find(s => s.id === sid);
           if (!st) return '';
@@ -813,10 +916,13 @@
         if (v.status === 'keep') statusBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] bg-accentTeal/20 text-accentTeal border border-accentTeal/40">保留</span>`;
 
         return `
-          <button onclick="selectVideo(${idx})" class="w-full text-left p-2.5 rounded-xl border transition flex gap-2.5 ${isActive ? 'bg-bgHover border-accentOrange/60 shadow-sm' : 'bg-bgBase/60 border-borderLine hover:bg-bgHover'}">
+          <button onclick="selectVideo(${idx})" title="點擊播放 ${v.name}（時長 ${durationText}）" class="w-full text-left p-2.5 rounded-xl border transition flex gap-2.5 ${isActive ? 'bg-bgHover border-accentOrange/60 shadow-sm' : 'bg-bgBase/60 border-borderLine hover:bg-bgHover'}">
             <span class="text-xs font-mono shrink-0 mt-0.5 ${isActive ? 'text-accentOrange font-bold' : 'text-slate-500'}">${String(idx + 1).padStart(2, '0')}</span>
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-medium truncate ${isActive ? 'text-white' : 'text-slate-200'}">${v.name}</div>
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="text-xs font-medium truncate ${isActive ? 'text-white' : 'text-slate-200'}">${v.name}</div>
+                <span class="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded bg-bgPanel/90 border border-borderLine/80 ${isActive ? 'text-accentOrange' : 'text-slate-400'}">${durationText}</span>
+              </div>
               <div class="flex flex-wrap gap-1 mt-1.5">
                 ${tagsHtml || statusBadge ? tagsHtml + statusBadge : `<span class="text-[10px] text-slate-500">未分類</span>`}
               </div>
@@ -835,7 +941,7 @@
           <button
             onclick="toggleStudentTag('${st.id}')"
             ondblclick="openStudentModal()"
-            title="快捷鍵 ${keyNum <= 9 ? keyNum : '-'} · 雙擊可編輯名稱"
+            title="快捷鍵 ${keyNum <= 9 ? keyNum : '-'}：切換「${st.name}」分類 · 雙擊可編輯名稱與顏色"
             class="student-btn ${assigned ? 'assigned' : ''} shrink-0 px-3 py-1.5 rounded-lg bg-bgBase hover:bg-bgHover border border-borderLine text-xs flex items-center gap-1.5 transition"
           >
             <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/30" style="background:${st.color}"></span>
@@ -885,8 +991,9 @@
         videos[currentIndex].duration = videoPlayer.duration;
         document.getElementById('totalDuration').textContent = formatTime(videoPlayer.duration);
         document.getElementById('currentFileMeta').textContent =
-          `${videoPlayer.videoWidth}×${videoPlayer.videoHeight} · ${formatBytes(videos[currentIndex].size)}`;
+          `${formatTime(videoPlayer.duration)} · ${videoPlayer.videoWidth}×${videoPlayer.videoHeight} · ${formatBytes(videos[currentIndex].size)}`;
         timelineSlider.max = videoPlayer.duration || 100;
+        renderPlaylist();
       }
       resizeCanvasToVideo();
     });
@@ -932,6 +1039,15 @@
       const btn = document.getElementById('btnToggleAB');
       btn.classList.toggle('border-accentTeal', abEnabled);
       btn.classList.toggle('text-accentTeal', abEnabled);
+    }
+
+    // Enhancement 2: Collapsible Right Playlist
+    function setPlaylistCollapsed(collapsed) {
+      isPlaylistCollapsed = collapsed;
+      playlistSidebar.classList.toggle('hidden', collapsed);
+      btnExpandPlaylistFloating.classList.toggle('hidden', !collapsed);
+      btnExpandPlaylistFloating.classList.toggle('flex', collapsed);
+      setTimeout(resizeCanvasToVideo, 220);
     }
 
     // Canvas Sizing & Drawing Engine
@@ -1048,14 +1164,28 @@
       context.restore();
     }
 
-    // Mouse / Pan / Zoom Handlers
+    // Enhancement 1: Mouse / Pan / Zoom Handlers with clear reset highlight
+    function updateZoomButtonUI() {
+      const btn = document.getElementById('btnResetZoom');
+      const isZoomed = Math.abs(zoom - 1) > 0.01 || Math.abs(panX) > 0.5 || Math.abs(panY) > 0.5;
+      document.getElementById('zoomLabel').textContent = `${Math.round(zoom * 100)}%`;
+      btn.classList.toggle('border-accentTeal', isZoomed);
+      btn.classList.toggle('text-accentTeal', isZoomed);
+      btn.classList.toggle('bg-accentTeal/10', isZoomed);
+    }
+
     function applyTransform() {
       viewportTransform.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
-      document.getElementById('zoomLabel').textContent = `${Math.round(zoom * 100)}%`;
+      updateZoomButtonUI();
     }
-    function resetZoom() {
-      zoom = 1; panX = 0; panY = 0;
+
+    function resetZoom(notify = false) {
+      const hadTransform = Math.abs(zoom - 1) > 0.01 || Math.abs(panX) > 0.5 || Math.abs(panY) > 0.5;
+      zoom = 1;
+      panX = 0;
+      panY = 0;
       applyTransform();
+      if (notify && hadTransform) showToast('已重置縮放至 100% 並置中');
     }
 
     dropZone.addEventListener('wheel', (e) => {
@@ -1127,7 +1257,7 @@
     });
 
     // Snapshot Download
-    document.getElementById('btnSnapshot').addEventListener('click', () => {
+    function takeSnapshot() {
       if (currentIndex < 0) return showToast('請先載入影片');
       const v = videos[currentIndex];
       const out = document.createElement('canvas');
@@ -1141,7 +1271,8 @@
       link.href = out.toDataURL('image/png');
       link.click();
       showToast('已下載快照 PNG');
-    });
+    }
+    document.getElementById('btnSnapshot').addEventListener('click', takeSnapshot);
 
     // Student / Athlete Editor Modal
     const studentModal = document.getElementById('studentModal');
@@ -1344,6 +1475,25 @@
     document.getElementById('btnSelectFilesEmpty').addEventListener('click', () => fileInput.click());
     document.getElementById('btnSelectFolderEmpty').addEventListener('click', () => folderInput.click());
     document.getElementById('btnAddMoreVideos').addEventListener('click', () => fileInput.click());
+
+    // Enhancement 3: Change Folder & Clear Playlist wiring
+    document.getElementById('btnClearPlaylist').addEventListener('click', () => {
+      if (videos.length === 0) return showToast('清單已經是空的');
+      clearPlaylist(false);
+    });
+    document.getElementById('btnChangeFolder').addEventListener('click', () => {
+      pendingReplaceFolder = true;
+      replaceFolderInput.click();
+    });
+    replaceFolderInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        if (pendingReplaceFolder) clearPlaylist(true);
+        addFiles(e.target.files);
+      }
+      pendingReplaceFolder = false;
+      e.target.value = '';
+    });
+
     fileInput.addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
     folderInput.addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
 
@@ -1353,31 +1503,54 @@
       if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
     });
 
+    // Enhancement 2: Collapse / Expand Playlist wiring
+    document.getElementById('btnCollapsePlaylist').addEventListener('click', () => setPlaylistCollapsed(true));
+    btnExpandPlaylistFloating.addEventListener('click', () => setPlaylistCollapsed(false));
+
     document.getElementById('btnPrevVideo').addEventListener('click', () => selectVideo(currentIndex - 1));
     document.getElementById('btnNextVideo').addEventListener('click', () => selectVideo(currentIndex + 1));
     document.getElementById('btnPlayPause').addEventListener('click', togglePlay);
-    document.getElementById('btnPrevFrame').addEventListener('click', () => stepFrames(-1));
+    document.getElementById('btnPrevFrame').addEventListener('click', () => stepFrames(eShift(-1)));
     document.getElementById('btnNextFrame').addEventListener('click', () => stepFrames(1));
     document.getElementById('btnBack10').addEventListener('click', () => stepFrames(-10));
     document.getElementById('btnFwd10').addEventListener('click', () => stepFrames(10));
-    document.getElementById('btnResetZoom').addEventListener('click', resetZoom);
+    document.getElementById('btnResetZoom').addEventListener('click', () => resetZoom(true));
     document.getElementById('sortSelect').addEventListener('change', (e) => sortVideos(e.target.value));
     document.getElementById('fpsSelect').addEventListener('change', (e) => fps = Number(e.target.value));
+
+    function eShift(n) { return n; }
 
     document.getElementById('btnMute').addEventListener('click', () => {
       videoPlayer.muted = !videoPlayer.muted;
       document.getElementById('iconVolOn').classList.toggle('hidden', videoPlayer.muted);
       document.getElementById('iconVolOff').classList.toggle('hidden', !videoPlayer.muted);
+      showToast(videoPlayer.muted ? '已靜音' : '已取消靜音');
     });
 
-    document.getElementById('btnSetIn').addEventListener('click', () => { abIn = videoPlayer.currentTime; updateABLabels(); });
-    document.getElementById('btnSetOut').addEventListener('click', () => { abOut = videoPlayer.currentTime; updateABLabels(); });
+    document.getElementById('btnSetIn').addEventListener('click', () => {
+      abIn = videoPlayer.currentTime;
+      updateABLabels();
+      showToast(`已設定起點 I：${formatTime(abIn)}`);
+    });
+    document.getElementById('btnSetOut').addEventListener('click', () => {
+      abOut = videoPlayer.currentTime;
+      updateABLabels();
+      showToast(`已設定終點 O：${formatTime(abOut)}`);
+    });
     document.getElementById('btnToggleAB').addEventListener('click', () => {
-      if (abIn !== null && abOut !== null && abOut > abIn) abEnabled = !abEnabled;
-      else showToast('請先設定起點 (I) 與終點 (O)');
+      if (abIn !== null && abOut !== null && abOut > abIn) {
+        abEnabled = !abEnabled;
+        showToast(abEnabled ? '已開啟 A-B 循環播放' : '已關閉 A-B 循環播放');
+      } else {
+        showToast('請先設定起點 (I) 與終點 (O)');
+      }
       updateABLabels();
     });
-    document.getElementById('btnClearAB').addEventListener('click', () => { abIn = null; abOut = null; abEnabled = false; updateABLabels(); });
+    document.getElementById('btnClearAB').addEventListener('click', () => {
+      abIn = null; abOut = null; abEnabled = false;
+      updateABLabels();
+      showToast('已清除 A-B 區間');
+    });
 
     document.getElementById('btnStatusStar').addEventListener('click', () => toggleStatus('star'));
     document.getElementById('btnStatusReject').addEventListener('click', () => toggleStatus('reject'));
@@ -1391,17 +1564,21 @@
       });
     });
 
+    function selectTool(toolName) {
+      const targetBtn = document.querySelector(`.tool-btn[data-tool="${toolName}"]`);
+      if (!targetBtn) return;
+      document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+      targetBtn.classList.add('active');
+      currentTool = toolName;
+      anglePoints = [];
+      document.getElementById('angleHint').classList.toggle('hidden', currentTool !== 'angle');
+      drawCanvas.classList.toggle('canvas-cursor-crosshair', currentTool !== 'select');
+      drawCanvas.classList.toggle('canvas-cursor-grab', currentTool === 'select');
+      redrawCanvas();
+    }
+
     document.querySelectorAll('.tool-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentTool = btn.dataset.tool;
-        anglePoints = [];
-        document.getElementById('angleHint').classList.toggle('hidden', currentTool !== 'angle');
-        drawCanvas.classList.toggle('canvas-cursor-crosshair', currentTool !== 'select');
-        drawCanvas.classList.toggle('canvas-cursor-grab', currentTool === 'select');
-        redrawCanvas();
-      });
+      btn.addEventListener('click', () => selectTool(btn.dataset.tool));
     });
 
     document.querySelectorAll('.color-btn').forEach(btn => {
@@ -1416,31 +1593,66 @@
       });
     });
 
-    document.getElementById('btnUndo').addEventListener('click', () => {
+    function undoDrawing() {
       if (currentIndex >= 0 && videos[currentIndex].drawings.length > 0) {
         videos[currentIndex].drawings.pop();
         redrawCanvas();
+        showToast('已復原上一筆標註');
       }
-    });
+    }
+    document.getElementById('btnUndo').addEventListener('click', undoDrawing);
+
     document.getElementById('btnClear').addEventListener('click', () => {
       if (currentIndex >= 0) {
         videos[currentIndex].drawings = [];
         anglePoints = [];
         redrawCanvas();
+        showToast('已清除目前所有標註');
       }
     });
 
     // Global Keyboard Shortcuts
     window.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (!studentModal.classList.contains('hidden') || !exportModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          studentModal.classList.add('hidden');
+          exportModal.classList.add('hidden');
+        }
+        return;
+      }
       if (modeSelectScreen && !modeSelectScreen.classList.contains('hidden')) return;
+
+      const keyLower = e.key.toLowerCase();
+      if ((e.metaKey || e.ctrlKey) && keyLower === 'z') {
+        e.preventDefault();
+        undoDrawing();
+        return;
+      }
+
       if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepFrames(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); stepFrames(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepFrames(e.shiftKey ? -10 : -1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepFrames(e.shiftKey ? 10 : 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); selectVideo(currentIndex - 1); }
       else if (e.key === 'ArrowDown') { e.preventDefault(); selectVideo(currentIndex + 1); }
-      else if (e.key.toLowerCase() === 's') { toggleStatus('star'); }
-      else if (e.key.toLowerCase() === 'x') { toggleStatus('reject'); }
+      else if (e.key === '0' || e.key === 'Escape') { resetZoom(true); }
+      else if (keyLower === 's') { toggleStatus('star'); }
+      else if (keyLower === 'x') { toggleStatus('reject'); }
+      else if (keyLower === 'k') { toggleStatus('keep'); }
+      else if (keyLower === 'm') { document.getElementById('btnMute').click(); }
+      else if (keyLower === 'i') { document.getElementById('btnSetIn').click(); }
+      else if (keyLower === 'o') { document.getElementById('btnSetOut').click(); }
+      else if (keyLower === 'p') { document.getElementById('btnToggleAB').click(); }
+      else if (keyLower === 'c') { takeSnapshot(); }
+      else if (keyLower === 'e') { setPlaylistCollapsed(!isPlaylistCollapsed); }
+      else if (keyLower === 'z') { undoDrawing(); }
+      else if (keyLower === 'v') { selectTool('select'); }
+      else if (keyLower === 'b') { selectTool('brush'); }
+      else if (keyLower === 'l') { selectTool('line'); }
+      else if (keyLower === 'a') { selectTool('arrow'); }
+      else if (keyLower === 'g') { selectTool('angle'); }
+      else if (keyLower === 'h') { selectTool('h-line'); }
+      else if (keyLower === 'd') { selectTool('v-line'); }
       else if (e.key >= '1' && e.key <= '9') {
         const idx = Number(e.key) - 1;
         if (students[idx]) toggleStudentTag(students[idx].id);
