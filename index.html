@@ -1651,7 +1651,12 @@ function selectVideo(index) {
 
     // Global Keyboard Shortcuts
     window.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      const activeEl = document.activeElement;
+const isTyping = activeEl && (
+  activeEl.tagName === 'TEXTAREA' ||
+  (activeEl.tagName === 'INPUT' && ['text', 'search', 'number', 'password', 'email'].includes(activeEl.type))
+);
+if (isTyping) return;
       if (!studentModal.classList.contains('hidden') || !exportModal.classList.contains('hidden')) {
         if (e.key === 'Escape') {
           studentModal.classList.add('hidden');
@@ -1696,6 +1701,16 @@ function selectVideo(index) {
         if (students[idx]) toggleStudentTag(students[idx].id);
       }
     });
+
+    // 防止 Windows 使用者操作完拉桿、下拉選單或按鈕後，方向鍵與空白鍵被原元件劫持
+timelineSlider.addEventListener('change', () => timelineSlider.blur());
+document.getElementById('fpsSelect').addEventListener('change', (e) => e.target.blur());
+document.getElementById('sortSelect').addEventListener('change', (e) => e.target.blur());
+document.addEventListener('mouseup', (e) => {
+  if (e.target.closest('button')) {
+    setTimeout(() => document.activeElement?.blur(), 0);
+  }
+});
 
     drawCanvas.classList.add('canvas-cursor-grab');
   </script>
