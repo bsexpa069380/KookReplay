@@ -916,19 +916,19 @@
         if (v.status === 'keep') statusBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] bg-accentTeal/20 text-accentTeal border border-accentTeal/40">保留</span>`;
 
         return `
-          <button onclick="selectVideo(${idx})" title="點擊播放 ${v.name}（時長 ${durationText}）" class="w-full text-left p-2.5 rounded-xl border transition flex gap-2.5 ${isActive ? 'bg-bgHover border-accentOrange/60 shadow-sm' : 'bg-bgBase/60 border-borderLine hover:bg-bgHover'}">
-            <span class="text-xs font-mono shrink-0 mt-0.5 ${isActive ? 'text-accentOrange font-bold' : 'text-slate-500'}">${String(idx + 1).padStart(2, '0')}</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1.5">
-                <div class="text-xs font-medium truncate ${isActive ? 'text-white' : 'text-slate-200'}">${v.name}</div>
-                <span class="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded bg-bgPanel/90 border border-borderLine/80 ${isActive ? 'text-accentOrange' : 'text-slate-400'}">${durationText}</span>
-              </div>
-              <div class="flex flex-wrap gap-1 mt-1.5">
-                ${tagsHtml || statusBadge ? tagsHtml + statusBadge : `<span class="text-[10px] text-slate-500">未分類</span>`}
-              </div>
-            </div>
-          </button>
-        `;
+  <button data-video-index="${idx}" onclick="selectVideo(${idx})" title="點擊播放 ${v.name}（時長 ${durationText}）" class="w-full text-left p-2.5 rounded-xl border transition flex gap-2.5 ${isActive ? 'bg-bgHover border-accentOrange/60 shadow-sm' : 'bg-bgBase/60 border-borderLine hover:bg-bgHover'}">
+    <span class="text-xs font-mono shrink-0 mt-0.5 ${isActive ? 'text-accentOrange font-bold' : 'text-slate-500'}">${String(idx + 1).padStart(2, '0')}</span>
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-1.5">
+        <div class="text-xs font-medium truncate ${isActive ? 'text-white' : 'text-slate-200'}">${v.name}</div>
+        <span class="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded bg-bgPanel/90 border border-borderLine/80 ${isActive ? 'text-accentOrange' : 'text-slate-400'}">${durationText}</span>
+      </div>
+      <div class="flex flex-wrap gap-1 mt-1.5">
+        ${tagsHtml || statusBadge ? tagsHtml + statusBadge : `<span class="text-[10px] text-slate-500">未分類</span>`}
+      </div>
+    </div>
+  </button>
+`;
       }).join('');
     }
 
@@ -1379,6 +1379,44 @@
 
       document.getElementById('exportSummaryList').innerHTML = items.length ? items.join('') : `<div class="text-xs text-slate-500">目前尚無已標記的影片</div>`;
     }
+
+    function scrollActiveVideoIntoView() {
+  if (currentIndex < 0) return;
+  const activeItem = playlistContainer.querySelector(`[data-video-index="${currentIndex}"]`);
+  if (activeItem) {
+    activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function selectVideo(index) {
+  if (index < 0 || index >= videos.length) return;
+  currentIndex = index;
+  const v = videos[currentIndex];
+
+  emptyState.classList.add('hidden');
+  videoPlayer.classList.remove('hidden');
+  drawCanvas.classList.remove('hidden');
+
+  videoPlayer.src = v.url;
+  videoPlayer.playbackRate = Number(document.querySelector('.speed-btn.active')?.dataset.speed || 1);
+
+  abIn = null; abOut = null; abEnabled = false;
+  updateABLabels();
+  anglePoints = [];
+  resetZoom();
+
+  document.getElementById('currentFileName').textContent = v.name;
+  document.getElementById('currentFileMeta').textContent =
+    (v.duration > 0 ? `${formatTime(v.duration)} · ` : '') + formatBytes(v.size);
+  document.getElementById('totalDuration').textContent = v.duration > 0 ? formatTime(v.duration) : '00:00.0';
+  document.getElementById('videoCounter').textContent = `${currentIndex + 1} / ${videos.length}`;
+
+  renderPlaylist();
+  renderStudentBar();
+  updateStatusButtons();
+  redrawCanvas();
+  scrollActiveVideoIntoView(); // ← 新增這行：切換影片時自動捲動右側清單
+}
 
     document.getElementById('btnOpenExportTop').addEventListener('click', () => openExportModal(false));
     document.getElementById('btnOpenExportSide').addEventListener('click', () => openExportModal(false));
