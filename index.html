@@ -121,7 +121,6 @@
   <div id="modeSelectScreen" class="fixed inset-0 z-50 bg-bgBase flex flex-col items-center justify-center p-6 overflow-y-auto"
        style="background-image: radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.08) 0%, transparent 45%), radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.07) 0%, transparent 45%);">
     <div class="w-full max-w-4xl">
-      <!-- Brand Header -->
       <div class="flex items-center gap-3.5 mb-3">
         <div class="w-11 h-11 rounded-2xl bg-accentTeal/15 border border-accentTeal/35 flex items-center justify-center text-accentTeal shadow-lg">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -134,13 +133,11 @@
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">KookReplay</h1>
             <span class="text-[11px] font-mono tracking-[0.2em] text-slate-400 uppercase">Surf Review</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">本機影片播放、繪圖標註與快捷鍵分類工具。所有影片僅於本機處理，不會上傳。</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">本機影片播放、外接純淨投影、繪圖標註與快捷鍵分類工具。所有影片僅於本機處理，不會上傳。</p>
         </div>
       </div>
 
-      <!-- Two Mode Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
-        <!-- Lesson Review Card -->
         <button id="btnChooseLesson" title="進入「上課檢討」模式（預設 8 位學員，快捷鍵 1-8）" class="mode-card mode-card-lesson group text-left rounded-2xl border border-accentTeal/40 p-8 sm:p-10 flex flex-col items-center justify-center min-h-[240px] cursor-pointer">
           <div class="w-14 h-14 rounded-2xl bg-accentTeal/10 border border-accentTeal/30 flex items-center justify-center text-accentTeal mb-5 group-hover:scale-105 transition">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
@@ -151,7 +148,6 @@
           </p>
         </button>
 
-        <!-- Competition Mode Card -->
         <button id="btnChooseComp" title="進入「比賽模式」（4 位選手：紅/黃/藍/白，快捷鍵 1-4，支援 Next Heat）" class="mode-card mode-card-comp group text-left rounded-2xl border border-borderLine p-8 sm:p-10 flex flex-col items-center justify-center min-h-[240px] cursor-pointer">
           <div class="w-14 h-14 rounded-2xl bg-accentOrange/10 border border-accentOrange/30 flex items-center justify-center text-accentOrange mb-5 group-hover:scale-105 transition">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -176,7 +172,6 @@
 
     <!-- Top Header Bar -->
     <header class="h-12 shrink-0 bg-bgPanel border-b border-borderLine px-3 flex items-center justify-between gap-2">
-      <!-- Left: Logo, Mode Switch & File Nav -->
       <div class="flex items-center gap-2.5 min-w-0">
         <button id="btnBackToMode" title="返回模式選擇頁（保留目前清單與分類）" class="flex items-center gap-2 shrink-0 px-2 py-1 rounded-lg hover:bg-bgHover transition">
           <div class="w-6 h-6 rounded-md bg-accentTeal/15 border border-accentTeal/30 flex items-center justify-center text-accentTeal">
@@ -196,14 +191,12 @@
           上課檢討
         </span>
 
-        <!-- Competition Heat Counter Badge -->
         <span id="heatBadge" title="目前比賽組別（按下 Next Heat 儲存後自動 +1）" class="hidden items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-accentOrange/15 text-accentOrange border border-accentOrange/40 shrink-0">
           Heat 1
         </span>
 
         <div class="h-5 w-px bg-borderLine shrink-0 hidden md:block"></div>
 
-        <!-- Prev / Index / Next -->
         <div class="flex items-center gap-1 shrink-0 bg-bgBase/80 border border-borderLine rounded-lg px-1.5 py-0.5">
           <button id="btnPrevVideo" title="上一支影片（快捷鍵：↑）" class="p-1 text-slate-400 hover:text-white rounded transition">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
@@ -214,14 +207,12 @@
           </button>
         </div>
 
-        <!-- Current Filename & Meta -->
         <div class="flex items-center gap-2 min-w-0 truncate">
           <span id="currentFileName" class="text-xs font-semibold text-white truncate">尚未載入影片</span>
           <span id="currentFileMeta" class="hidden lg:inline text-[11px] font-mono text-slate-400 shrink-0"></span>
         </div>
       </div>
 
-      <!-- Right: FPS, Zoom, Snapshot, Next Heat / Export -->
       <div class="flex items-center gap-2 shrink-0">
         <div title="設定逐格影格率（影響 F 影格編號與逐格跳轉步進）" class="hidden sm:flex items-center gap-1.5 bg-bgBase border border-borderLine rounded-lg px-2 py-1">
           <span class="text-[11px] text-slate-400">FPS</span>
@@ -232,7 +223,6 @@
           </select>
         </div>
 
-        <!-- Enhancement 1: Full Reset Zoom (100% + center pan) -->
         <button id="btnResetZoom" title="全部重置縮放：恢復 100% 大小並置中畫面（快捷鍵：0 或 Esc）" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-bgBase hover:bg-bgHover border border-borderLine rounded-lg transition">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
           <span id="zoomLabel" class="font-mono">100%</span>
@@ -242,17 +232,17 @@
           <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           <span class="hidden sm:inline">快照</span>
         </button>
-        <button id="btnOpenProjection" title="開啟外接純淨投影視窗（僅顯示影片與標註）" class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-accentTeal hover:text-white bg-bgBase hover:bg-bgHover border border-accentTeal/40 rounded-lg transition">
-          <span>投影模式</span>
+
+        <button id="btnOpenProjection" title="開啟外接純淨投影視窗（事件驅動＋向量同步，不阻塞時間軸）" class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-accentTeal hover:text-white bg-bgBase hover:bg-bgHover border border-accentTeal/40 rounded-lg transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span class="hidden md:inline">投影模式</span>
         </button>
 
-        <!-- Competition Mode: Next Heat Button -->
         <button id="btnNextHeatTop" title="將目前已分類影片複製到 heat (x) 資料夾，完成後 x + 1 進入下一組" class="hidden items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-bgBase bg-accentOrange hover:bg-accentOrangeHover rounded-lg transition shadow-sm">
           <span>Next Heat</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
 
-        <!-- Lesson Mode: Export Button -->
         <button id="btnOpenExportTop" title="依學員名稱建立資料夾並複製影片副本" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-bgBase bg-accentTeal hover:bg-accentTealDark rounded-lg transition shadow-sm">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           <span>整理匯出</span>
@@ -260,7 +250,7 @@
       </div>
     </header>
 
-    <!-- Main Workspace (Left Toolbar + Center Viewport + Right Playlist) -->
+    <!-- Main Workspace -->
     <div class="flex-1 flex min-h-0 overflow-hidden">
 
       <!-- Left Vertical Drawing Toolbar -->
@@ -270,39 +260,38 @@
           <span class="text-[10px] leading-none">選取</span>
         </button>
 
-        <button data-tool="brush" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="自由筆刷（快捷鍵：B）· 按住滑鼠左鍵自由畫線">
+        <button data-tool="brush" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="自由筆刷（快捷鍵：B）· 放開滑鼠後同步至投影端">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
           <span class="text-[10px] leading-none">筆刷</span>
         </button>
 
-        <button data-tool="line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="直線標註（快捷鍵：L）· 拖曳起點至終點">
+        <button data-tool="line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="直線標註（快捷鍵：L）">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/></svg>
           <span class="text-[10px] leading-none">直線</span>
         </button>
 
-        <button data-tool="arrow" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="箭頭標註（快捷鍵：A）· 拖曳標示浪壁路線或重心方向">
+        <button data-tool="arrow" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="箭頭標註（快捷鍵：A）">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="10 5 19 5 19 14"/></svg>
           <span class="text-[10px] leading-none">箭頭</span>
         </button>
 
-        <button data-tool="angle" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="量角器（快捷鍵：G）· 依序點擊 3 點測量角度（第 2 點為頂點）">
+        <button data-tool="angle" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="量角器（快捷鍵：G）· 依序點擊 3 點">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16"/><path d="M4 19L16 5"/><path d="M9 19a5 5 0 0 0-1.5-3.6"/></svg>
           <span class="text-[10px] leading-none">量角</span>
         </button>
 
-        <button data-tool="h-line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="水平參考線（快捷鍵：H）· 點擊畫面放置水平基準線">
+        <button data-tool="h-line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="水平參考線（快捷鍵：H）">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><path d="M8 8l-4 4 4 4" opacity="0.4"/></svg>
           <span class="text-[10px] leading-none">水平</span>
         </button>
 
-        <button data-tool="v-line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="垂直參考線（快捷鍵：D）· 點擊畫面放置垂直基準線">
+        <button data-tool="v-line" class="tool-btn w-11 h-11 rounded-lg border border-transparent flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white hover:bg-bgHover transition" title="垂直參考線（快捷鍵：D）">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><path d="M8 8l4-4 4 4" opacity="0.4"/></svg>
           <span class="text-[10px] leading-none">垂直</span>
         </button>
 
         <div class="w-8 h-px bg-borderLine my-1"></div>
 
-        <!-- Color Swatches -->
         <div class="grid grid-cols-2 gap-1.5 py-1">
           <button data-color="#facc15" class="color-btn w-4 h-4 rounded-full bg-[#facc15] ring-2 ring-white ring-offset-2 ring-offset-bgPanel" title="畫筆顏色：黃色"></button>
           <button data-color="#ef4444" class="color-btn w-4 h-4 rounded-full bg-[#ef4444] opacity-75 hover:opacity-100" title="畫筆顏色：紅色"></button>
@@ -313,7 +302,6 @@
 
         <div class="w-8 h-px bg-borderLine my-1"></div>
 
-        <!-- Undo / Clear -->
         <button id="btnUndo" class="w-11 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-bgHover transition" title="復原上一筆標註（快捷鍵：Z 或 Ctrl/Cmd+Z）">復原</button>
         <button id="btnClear" class="w-11 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-red-400 hover:bg-bgHover transition" title="清除目前影片所有標註">清除</button>
 
@@ -325,19 +313,16 @@
 
       <!-- Center Main Viewport -->
       <main id="dropZone" class="flex-1 relative bg-[#070d0f] overflow-hidden flex items-center justify-center">
-        <!-- Enhancement 2: Floating Expand Button when Playlist is Collapsed -->
         <button id="btnExpandPlaylistFloating" title="展開右側影片清單（快捷鍵：E）" class="hidden fixed right-3 top-16 z-20 px-3 py-2 rounded-xl bg-bgPanel/95 hover:bg-bgHover border border-accentTeal/40 text-accentTeal text-xs font-semibold shadow-xl items-center gap-1.5 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
           <span>展開清單</span>
         </button>
 
-        <!-- Zoom/Pan Transform Container -->
         <div id="viewportTransform" class="relative w-full h-full flex items-center justify-center origin-center will-change-transform">
           <video id="videoPlayer" class="max-w-full max-h-full hidden rounded shadow-2xl" playsinline></video>
           <canvas id="drawCanvas" class="absolute inset-0 w-full h-full hidden"></canvas>
         </div>
 
-        <!-- Empty State -->
         <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
           <div class="max-w-md w-full bg-bgPanel/90 backdrop-blur border border-borderLine rounded-2xl p-8 shadow-2xl">
             <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accentTeal/10 border border-accentTeal/25 flex items-center justify-center text-accentTeal">
@@ -363,12 +348,10 @@
           </div>
         </div>
 
-        <!-- Angle Tool Helper Pill -->
         <div id="angleHint" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-bgPanel/90 border border-accentTeal/40 text-accentTeal text-xs px-3 py-1 rounded-full shadow-lg pointer-events-none">
           量角工具：請依序點擊 3 個點（頂點為第 2 點）
         </div>
 
-        <!-- Toast Notification -->
         <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-borderLine text-white text-xs px-3.5 py-2 rounded-xl shadow-2xl z-30">
           提示訊息
         </div>
@@ -376,12 +359,10 @@
 
       <!-- Right Sidebar (Video Playlist) -->
       <aside id="playlistSidebar" class="w-64 lg:w-72 shrink-0 bg-bgPanel border-l border-borderLine flex flex-col min-h-0 transition-all duration-200">
-        <!-- Header -->
         <div class="p-3 border-b border-borderLine">
           <div class="flex items-center justify-between gap-1 mb-1">
             <h3 class="text-sm font-bold text-white truncate">影片清單</h3>
             <div class="flex items-center gap-0.5 shrink-0">
-              <!-- Enhancement 3: Change Folder & Clear Playlist Buttons -->
               <button id="btnChangeFolder" title="更換資料夾（清空目前清單並重新選取資料夾）" class="px-1.5 py-1 rounded-lg hover:bg-bgHover text-[11px] text-accentTeal hover:text-white flex items-center gap-1 transition">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                 <span>換資料夾</span>
@@ -392,7 +373,6 @@
               <button id="btnAddMoreVideos" title="追加更多影片檔案" class="w-7 h-7 rounded-lg hover:bg-bgHover text-slate-300 hover:text-white flex items-center justify-center transition">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
-              <!-- Enhancement 2: Collapse Right Sidebar Button -->
               <button id="btnCollapsePlaylist" title="收合右側影片清單以放大檢視區（快捷鍵：E）" class="w-7 h-7 rounded-lg hover:bg-bgHover text-slate-400 hover:text-white flex items-center justify-center transition">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
               </button>
@@ -406,14 +386,11 @@
           </select>
         </div>
 
-        <!-- Scrollable List -->
         <div id="playlistContainer" class="flex-1 overflow-y-auto p-2 space-y-1.5">
           <div class="text-center text-xs text-slate-500 py-10">清單目前是空的</div>
         </div>
 
-        <!-- Bottom Action Button -->
         <div class="p-3 border-t border-borderLine bg-bgPanel space-y-2">
-          <!-- Competition Mode Side Next Heat Button -->
           <button id="btnNextHeatSide" title="將目前分類影片存入 heat (x) 資料夾，完成後 x + 1 進入下一組" class="hidden w-full py-2.5 px-3 rounded-xl bg-accentOrange hover:bg-accentOrangeHover text-bgBase font-bold text-xs items-center justify-center gap-2 transition shadow">
             <span>Next Heat (儲存並進入下一組)</span>
           </button>
@@ -428,14 +405,13 @@
 
     <!-- Bottom Control Bar -->
     <footer class="shrink-0 bg-bgPanel border-t border-borderLine px-3 pt-2 pb-2.5 flex flex-col gap-2">
-      <!-- Timeline Row -->
       <div class="flex items-center gap-3">
         <div class="text-left min-w-[70px]">
           <div id="currentTime" title="目前播放時間" class="text-xs font-mono text-white font-semibold leading-tight">00:00.0</div>
           <div id="currentFrame" title="目前影格編號" class="text-[10px] font-mono text-slate-500 leading-tight">F 000000</div>
         </div>
         <div class="flex-1 relative flex items-center">
-          <input id="timelineSlider" title="拖曳時間軸跳轉畫面" type="range" min="0" max="100" step="0.001" value="0" class="timeline-slider w-full" />
+          <input id="timelineSlider" title="拖曳時間軸跳轉畫面（優先即時同步至投影端）" type="range" min="0" max="100" step="0.001" value="0" class="timeline-slider w-full" />
         </div>
         <div class="text-right min-w-[70px]">
           <div id="totalDuration" title="影片總時長" class="text-xs font-mono text-slate-300 leading-tight">00:00.0</div>
@@ -443,7 +419,6 @@
         </div>
       </div>
 
-      <!-- Playback & Speed & A-B Loop Row -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5">
           <button id="btnBack10" title="倒退 10 格（快捷鍵：Shift + ←）" class="px-2 py-1 rounded-lg text-[11px] font-mono text-slate-300 hover:text-white hover:bg-bgHover border border-transparent hover:border-borderLine transition">-10格</button>
@@ -464,7 +439,6 @@
           </button>
         </div>
 
-        <!-- Speed Selector Pills -->
         <div title="調整播放倍速" class="flex items-center gap-1 bg-bgBase border border-borderLine rounded-lg p-0.5">
           <button data-speed="0.1" title="0.1× 超慢速播放" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">0.1×</button>
           <button data-speed="0.25" title="0.25× 慢速播放" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">0.25×</button>
@@ -473,7 +447,6 @@
           <button data-speed="2" title="2× 兩倍快轉" class="speed-btn px-2 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white border border-transparent transition">2×</button>
         </div>
 
-        <!-- A-B Loop Controls -->
         <div class="hidden md:flex items-center gap-1.5 text-[11px] font-mono">
           <button id="btnSetIn" class="px-2 py-1 rounded bg-bgBase hover:bg-bgHover border border-borderLine text-slate-300 transition" title="設定 A-B 循環起點（快捷鍵：I）">I <span id="labelIn" class="text-slate-500">--:--.-</span></button>
           <button id="btnSetOut" class="px-2 py-1 rounded bg-bgBase hover:bg-bgHover border border-borderLine text-slate-300 transition" title="設定 A-B 循環終點（快捷鍵：O）">O <span id="labelOut" class="text-slate-500">--:--.-</span></button>
@@ -482,7 +455,6 @@
         </div>
       </div>
 
-      <!-- Bottom Tagging Bar -->
       <div class="flex items-center gap-2 pt-1 border-t border-borderLine/70 overflow-x-auto">
         <div class="flex items-center gap-1.5 shrink-0 pr-1">
           <span id="roleLabel" class="text-xs font-semibold text-slate-400">學員</span>
@@ -491,10 +463,8 @@
           </button>
         </div>
 
-        <!-- Dynamic Student/Athlete Buttons -->
         <div id="studentBar" class="flex-1 flex items-center gap-1.5 min-w-0"></div>
 
-        <!-- Quick Status Buttons -->
         <div class="flex items-center gap-1.5 shrink-0 pl-2 border-l border-borderLine">
           <button id="btnStatusStar" title="標記為重點（快捷鍵：S）" class="px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-bgHover border border-borderLine text-xs text-slate-300 flex items-center gap-1 transition">
             <span>★</span><span>重點</span><span class="text-[10px] font-mono text-slate-500 ml-0.5">S</span>
@@ -601,10 +571,10 @@
     ];
 
     const DEFAULT_COMP_ATHLETES = [
-      { id: 'a1', name: '紅色選手', color: '#ef4444' }, // Red
-      { id: 'a2', name: '黃色選手', color: '#eab308' }, // Yellow
-      { id: 'a3', name: '藍色選手', color: '#3b82f6' }, // Blue
-      { id: 'a4', name: '白色選手', color: '#f8fafc' }, // White
+      { id: 'a1', name: '紅色選手', color: '#ef4444' },
+      { id: 'a2', name: '黃色選手', color: '#eab308' },
+      { id: 'a3', name: '藍色選手', color: '#3b82f6' },
+      { id: 'a4', name: '白色選手', color: '#f8fafc' },
     ];
 
     const STORAGE_KEYS = {
@@ -612,8 +582,8 @@
       comp: 'kookreplay_comp_athletes_v1'
     };
 
-    let appMode = 'lesson'; // 'lesson' | 'competition'
-    let currentHeat = 1;    // x = 1 for Heat 1
+    let appMode = 'lesson';
+    let currentHeat = 1;
     let isNextHeatExport = false;
 
     let students = [];
@@ -655,6 +625,198 @@
     const playlistContainer = document.getElementById('playlistContainer');
     const studentBar = document.getElementById('studentBar');
     const timelineSlider = document.getElementById('timelineSlider');
+
+    // =========================================================
+    // PROJECTION MODE (Event-driven timeline + Vector drawings)
+    // =========================================================
+    const projChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('kookreplay_projection_v2') : null;
+    let projectionWin = null;
+    let lastScrubSyncAt = 0;
+
+    function isProjectionOpen() {
+      return projectionWin && !projectionWin.closed;
+    }
+
+    function sendProjectionPlayback(forceSeek = false, overrideTime = null) {
+      if (!projChannel) return;
+      const v = videos[currentIndex];
+      projChannel.postMessage({
+        type: 'playback',
+        src: v ? v.url : '',
+        time: overrideTime !== null ? overrideTime : (videoPlayer.currentTime || 0),
+        paused: videoPlayer.paused,
+        rate: videoPlayer.playbackRate || 1,
+        forceSeek
+      });
+    }
+
+    function sendProjectionTransform() {
+      if (!projChannel) return;
+      projChannel.postMessage({
+        type: 'transform',
+        zoom,
+        panX,
+        panY
+      });
+    }
+
+    function sendProjectionDrawings() {
+      if (!projChannel) return;
+      const v = videos[currentIndex];
+      projChannel.postMessage({
+        type: 'drawings',
+        w: drawCanvas.width || 1280,
+        h: drawCanvas.height || 720,
+        drawings: v ? v.drawings : []
+      });
+    }
+
+    function renderProjectionHtml() {
+      return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>KookReplay 投影輸出</title>
+        <style>
+          html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:sans-serif}
+          #stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:center;will-change:transform}
+          video,canvas{position:absolute;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;pointer-events:none}
+          #fsBtn{position:fixed;right:16px;bottom:16px;z-index:10;padding:10px 16px;border-radius:10px;border:1px solid #2dd4bf;background:#111e21;color:#2dd4bf;font:600 13px sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.45)}
+          .hidden-ui #fsBtn{display:none}
+        </style></head><body>
+        <div id="stage"><video id="pVideo" muted playsinline preload="auto"></video><canvas id="pCanvas"></canvas></div>
+        <button id="fsBtn" onclick="document.documentElement.requestFullscreen?.()">全螢幕（外接螢幕）</button>
+        <script>
+          const pVideo = document.getElementById('pVideo');
+          const pCanvas = document.getElementById('pCanvas');
+          const pCtx = pCanvas.getContext('2d');
+          const stage = document.getElementById('stage');
+          const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('kookreplay_projection_v2') : null;
+          let lastDrawPayload = null;
+
+          document.addEventListener('fullscreenchange', () => {
+            document.body.classList.toggle('hidden-ui', !!document.fullscreenElement);
+          });
+
+          function drawShape(context, c, d) {
+            context.save();
+            context.strokeStyle = d.color;
+            context.fillStyle = d.color;
+            context.lineWidth = d.width || 3;
+            context.lineCap = 'round';
+            context.lineJoin = 'round';
+            if (d.type === 'brush') {
+              if (!d.points || d.points.length < 2) return context.restore();
+              context.beginPath();
+              context.moveTo(d.points[0].x, d.points[0].y);
+              for (let i = 1; i < d.points.length; i++) context.lineTo(d.points[i].x, d.points[i].y);
+              context.stroke();
+            } else if (d.type === 'line') {
+              context.beginPath();
+              context.moveTo(d.x1, d.y1);
+              context.lineTo(d.x2, d.y2);
+              context.stroke();
+            } else if (d.type === 'h-line') {
+              context.setLineDash([8, 6]);
+              context.beginPath();
+              context.moveTo(0, d.y1);
+              context.lineTo(c.width, d.y1);
+              context.stroke();
+            } else if (d.type === 'v-line') {
+              context.setLineDash([8, 6]);
+              context.beginPath();
+              context.moveTo(d.x1, 0);
+              context.lineTo(d.x1, c.height);
+              context.stroke();
+            } else if (d.type === 'arrow') {
+              const angle = Math.atan2(d.y2 - d.y1, d.x2 - d.x1);
+              const head = 14;
+              context.beginPath();
+              context.moveTo(d.x1, d.y1);
+              context.lineTo(d.x2, d.y2);
+              context.stroke();
+              context.beginPath();
+              context.moveTo(d.x2, d.y2);
+              context.lineTo(d.x2 - head * Math.cos(angle - Math.PI / 6), d.y2 - head * Math.sin(angle - Math.PI / 6));
+              context.lineTo(d.x2 - head * Math.cos(angle + Math.PI / 6), d.y2 - head * Math.sin(angle + Math.PI / 6));
+              context.closePath();
+              context.fill();
+            } else if (d.type === 'angle') {
+              const [p1, p2, p3] = d.points;
+              context.beginPath();
+              context.moveTo(p1.x, p1.y);
+              context.lineTo(p2.x, p2.y);
+              context.lineTo(p3.x, p3.y);
+              context.stroke();
+              const v1 = { x: p1.x - p2.x, y: p1.y - p2.y };
+              const v2 = { x: p3.x - p2.x, y: p3.y - p2.y };
+              const dot = v1.x * v2.x + v1.y * v2.y;
+              const mag1 = Math.hypot(v1.x, v1.y);
+              const mag2 = Math.hypot(v2.x, v2.y);
+              const deg = Math.round((Math.acos(Math.max(-1, Math.min(1, dot / (mag1 * mag2)))) * 180) / Math.PI);
+              context.font = 'bold 14px Inter, sans-serif';
+              context.fillStyle = '#0b1416';
+              context.fillRect(p2.x + 8, p2.y - 24, 48, 22);
+              context.fillStyle = d.color;
+              context.fillText(deg + '°', p2.x + 14, p2.y - 8);
+            }
+            context.restore();
+          }
+
+          function renderDrawings(payload) {
+            if (!payload) return;
+            pCanvas.width = payload.w || 1280;
+            pCanvas.height = payload.h || 720;
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            (payload.drawings || []).forEach(d => drawShape(pCtx, pCanvas, d));
+          }
+
+          if (ch) {
+            ch.onmessage = ({ data }) => {
+              if (!data) return;
+              if (data.type === 'playback') {
+                if (data.src !== pVideo.getAttribute('src')) {
+                  if (data.src) {
+                    pVideo.src = data.src;
+                  } else {
+                    pVideo.removeAttribute('src');
+                    pVideo.load();
+                  }
+                }
+                if (data.rate && pVideo.playbackRate !== data.rate) {
+                  pVideo.playbackRate = data.rate;
+                }
+                const targetTime = Number(data.time || 0);
+                const drift = Math.abs((pVideo.currentTime || 0) - targetTime);
+                if (data.forceSeek || drift > 0.25) {
+                  if (isFinite(targetTime)) pVideo.currentTime = targetTime;
+                }
+                if (data.paused) pVideo.pause();
+                else pVideo.play().catch(() => {});
+              } else if (data.type === 'transform') {
+                stage.style.transform = 'translate(' + data.panX + 'px,' + data.panY + 'px) scale(' + data.zoom + ')';
+              } else if (data.type === 'drawings') {
+                lastDrawPayload = data;
+                renderDrawings(data);
+              }
+            };
+          }
+          window.addEventListener('resize', () => renderDrawings(lastDrawPayload));
+        <\/script></body></html>`;
+    }
+
+    document.getElementById('btnOpenProjection').addEventListener('click', () => {
+      projectionWin = window.open('', 'KookReplayDisplay', 'popup=yes,width=1280,height=720');
+      if (!projectionWin) {
+        showToast('投影視窗被瀏覽器攔截，請允許彈出視窗');
+        return;
+      }
+      projectionWin.document.open();
+      projectionWin.document.write(renderProjectionHtml());
+      projectionWin.document.close();
+      setTimeout(() => {
+        sendProjectionPlayback(true);
+        sendProjectionTransform();
+        sendProjectionDrawings();
+      }, 220);
+      showToast('已開啟純淨投影視窗，請拖曳至外接螢幕並點全螢幕');
+    });
 
     function loadListForMode(mode) {
       const key = STORAGE_KEYS[mode];
@@ -738,7 +900,6 @@
       return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     }
 
-    // Enhancement 4: Eagerly probe video duration so every playlist item shows its duration
     function probeVideoDuration(videoItem) {
       try {
         const probe = document.createElement('video');
@@ -760,7 +921,6 @@
       } catch (e) {}
     }
 
-    // Enhancement 3: Clear current playlist cleanly and revoke object URLs
     function clearPlaylist(silent = false) {
       videoPlayer.pause();
       videoPlayer.removeAttribute('src');
@@ -774,9 +934,7 @@
       });
       videos = [];
       currentIndex = -1;
-      abIn = null;
-      abOut = null;
-      abEnabled = false;
+      abIn = null; abOut = null; abEnabled = false;
       updateABLabels();
       anglePoints = [];
       currentStroke = null;
@@ -794,10 +952,11 @@
       renderStudentBar();
       updateStatusButtons();
       redrawCanvas();
+      sendProjectionPlayback(true, 0);
+      sendProjectionDrawings();
       if (!silent) showToast('已清空影片清單');
     }
 
-    // Load Video Files (skipping macOS ._ resource files)
     function addFiles(fileList) {
       const allFiles = Array.from(fileList || []);
       const skippedMac = allFiles.filter(f => f.name.startsWith('._') || f.name === '.DS_Store').length;
@@ -864,6 +1023,14 @@
       renderPlaylist();
     }
 
+    function scrollActiveVideoIntoView() {
+      if (currentIndex < 0) return;
+      const activeItem = playlistContainer.querySelector(`[data-video-index="${currentIndex}"]`);
+      if (activeItem) {
+        activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
     function selectVideo(index) {
       if (index < 0 || index >= videos.length) return;
       currentIndex = index;
@@ -891,9 +1058,12 @@
       renderStudentBar();
       updateStatusButtons();
       redrawCanvas();
+      scrollActiveVideoIntoView();
+
+      sendProjectionPlayback(true, 0);
+      sendProjectionDrawings();
     }
 
-    // Enhancement 4: Render duration badge for each video item in playlist
     function renderPlaylist() {
       const classified = videos.filter(v => v.students.length > 0 || v.status).length;
       document.getElementById('playlistStats').textContent = `${videos.length} 支影片 · 已分類 ${classified}`;
@@ -919,19 +1089,19 @@
         if (v.status === 'keep') statusBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] bg-accentTeal/20 text-accentTeal border border-accentTeal/40">保留</span>`;
 
         return `
-  <button data-video-index="${idx}" onclick="selectVideo(${idx})" title="點擊播放 ${v.name}（時長 ${durationText}）" class="w-full text-left p-2.5 rounded-xl border transition flex gap-2.5 ${isActive ? 'bg-bgHover border-accentOrange/60 shadow-sm' : 'bg-bgBase/60 border-borderLine hover:bg-bgHover'}">
-    <span class="text-xs font-mono shrink-0 mt-0.5 ${isActive ? 'text-accentOrange font-bold' : 'text-slate-500'}">${String(idx + 1).padStart(2, '0')}</span>
-    <div class="min-w-0 flex-1">
-      <div class="flex items-center justify-between gap-1.5">
-        <div class="text-xs font-medium truncate ${isActive ? 'text-white' : 'text-slate-200'}">${v.name}</div>
-        <span class="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded bg-bgPanel/90 border border-borderLine/80 ${isActive ? 'text-accentOrange' : 'text-slate-400'}">${durationText}</span>
-      </div>
-      <div class="flex flex-wrap gap-1 mt-1.5">
-        ${tagsHtml || statusBadge ? tagsHtml + statusBadge : `<span class="text-[10px] text-slate-500">未分類</span>`}
-      </div>
-    </div>
-  </button>
-`;
+          <button data-video-index="${idx}" onclick="selectVideo(${idx})" title="點擊播放 ${v.name}（時長 ${durationText}）" class="w-full text-left p-2.5 rounded-xl border transition flex gap-2.5 ${isActive ? 'bg-bgHover border-accentOrange/60 shadow-sm' : 'bg-bgBase/60 border-borderLine hover:bg-bgHover'}">
+            <span class="text-xs font-mono shrink-0 mt-0.5 ${isActive ? 'text-accentOrange font-bold' : 'text-slate-500'}">${String(idx + 1).padStart(2, '0')}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="text-xs font-medium truncate ${isActive ? 'text-white' : 'text-slate-200'}">${v.name}</div>
+                <span class="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded bg-bgPanel/90 border border-borderLine/80 ${isActive ? 'text-accentOrange' : 'text-slate-400'}">${durationText}</span>
+              </div>
+              <div class="flex flex-wrap gap-1 mt-1.5">
+                ${tagsHtml || statusBadge ? tagsHtml + statusBadge : `<span class="text-[10px] text-slate-500">未分類</span>`}
+              </div>
+            </div>
+          </button>
+        `;
       }).join('');
     }
 
@@ -988,7 +1158,7 @@
       document.getElementById('btnStatusKeep').classList.toggle('border-accentTeal', s === 'keep');
     }
 
-    // Video Events
+    // Video Events (Event-driven sync: NO timeupdate PNG encoding!)
     videoPlayer.addEventListener('loadedmetadata', () => {
       if (videos[currentIndex]) {
         videos[currentIndex].duration = videoPlayer.duration;
@@ -1008,20 +1178,37 @@
       timelineSlider.value = t;
       if (abEnabled && abIn !== null && abOut !== null && t >= abOut) {
         videoPlayer.currentTime = abIn;
+        sendProjectionPlayback(true, abIn);
       }
     });
 
     videoPlayer.addEventListener('play', () => {
       document.getElementById('iconPlay').classList.add('hidden');
       document.getElementById('iconPause').classList.remove('hidden');
+      sendProjectionPlayback(false);
     });
     videoPlayer.addEventListener('pause', () => {
       document.getElementById('iconPlay').classList.remove('hidden');
       document.getElementById('iconPause').classList.add('hidden');
+      sendProjectionPlayback(true);
     });
+    videoPlayer.addEventListener('seeked', () => sendProjectionPlayback(true));
+    videoPlayer.addEventListener('ratechange', () => sendProjectionPlayback(false));
 
+    // Timeline scrubbing (highest priority, light throttle)
     timelineSlider.addEventListener('input', () => {
-      if (currentIndex >= 0) videoPlayer.currentTime = Number(timelineSlider.value);
+      if (currentIndex < 0) return;
+      const target = Number(timelineSlider.value);
+      videoPlayer.currentTime = target;
+      const now = performance.now();
+      if (now - lastScrubSyncAt > 40) {
+        sendProjectionPlayback(true, target);
+        lastScrubSyncAt = now;
+      }
+    });
+    timelineSlider.addEventListener('change', () => {
+      if (currentIndex >= 0) sendProjectionPlayback(true, Number(timelineSlider.value));
+      timelineSlider.blur(); // Windows focus fix
     });
 
     function togglePlay() {
@@ -1033,7 +1220,9 @@
     function stepFrames(delta) {
       if (currentIndex < 0) return;
       videoPlayer.pause();
-      videoPlayer.currentTime = Math.max(0, Math.min(videoPlayer.duration || 0, videoPlayer.currentTime + delta / fps));
+      const target = Math.max(0, Math.min(videoPlayer.duration || 0, videoPlayer.currentTime + delta / fps));
+      videoPlayer.currentTime = target;
+      sendProjectionPlayback(true, target);
     }
 
     function updateABLabels() {
@@ -1044,7 +1233,6 @@
       btn.classList.toggle('text-accentTeal', abEnabled);
     }
 
-    // Enhancement 2: Collapsible Right Playlist
     function setPlaylistCollapsed(collapsed) {
       isPlaylistCollapsed = collapsed;
       playlistSidebar.classList.toggle('hidden', collapsed);
@@ -1059,6 +1247,7 @@
       drawCanvas.width = rect.width;
       drawCanvas.height = rect.height;
       redrawCanvas();
+      sendProjectionDrawings();
     }
     window.addEventListener('resize', resizeCanvasToVideo);
 
@@ -1167,7 +1356,6 @@
       context.restore();
     }
 
-    // Enhancement 1: Mouse / Pan / Zoom Handlers with clear reset highlight
     function updateZoomButtonUI() {
       const btn = document.getElementById('btnResetZoom');
       const isZoomed = Math.abs(zoom - 1) > 0.01 || Math.abs(panX) > 0.5 || Math.abs(panY) > 0.5;
@@ -1180,6 +1368,7 @@
     function applyTransform() {
       viewportTransform.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
       updateZoomButtonUI();
+      sendProjectionTransform();
     }
 
     function resetZoom(notify = false) {
@@ -1215,6 +1404,7 @@
         if (anglePoints.length === 3) {
           videos[currentIndex].drawings.push({ type: 'angle', color: currentColor, points: [...anglePoints], width: 3 });
           anglePoints = [];
+          sendProjectionDrawings();
         }
         redrawCanvas();
         return;
@@ -1256,6 +1446,7 @@
         currentStroke = null;
         isDrawing = false;
         redrawCanvas();
+        sendProjectionDrawings(); // Send vector drawings only on mouseup
       }
     });
 
@@ -1383,44 +1574,6 @@
       document.getElementById('exportSummaryList').innerHTML = items.length ? items.join('') : `<div class="text-xs text-slate-500">目前尚無已標記的影片</div>`;
     }
 
-    function scrollActiveVideoIntoView() {
-  if (currentIndex < 0) return;
-  const activeItem = playlistContainer.querySelector(`[data-video-index="${currentIndex}"]`);
-  if (activeItem) {
-    activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-}
-
-function selectVideo(index) {
-  if (index < 0 || index >= videos.length) return;
-  currentIndex = index;
-  const v = videos[currentIndex];
-
-  emptyState.classList.add('hidden');
-  videoPlayer.classList.remove('hidden');
-  drawCanvas.classList.remove('hidden');
-
-  videoPlayer.src = v.url;
-  videoPlayer.playbackRate = Number(document.querySelector('.speed-btn.active')?.dataset.speed || 1);
-
-  abIn = null; abOut = null; abEnabled = false;
-  updateABLabels();
-  anglePoints = [];
-  resetZoom();
-
-  document.getElementById('currentFileName').textContent = v.name;
-  document.getElementById('currentFileMeta').textContent =
-    (v.duration > 0 ? `${formatTime(v.duration)} · ` : '') + formatBytes(v.size);
-  document.getElementById('totalDuration').textContent = v.duration > 0 ? formatTime(v.duration) : '00:00.0';
-  document.getElementById('videoCounter').textContent = `${currentIndex + 1} / ${videos.length}`;
-
-  renderPlaylist();
-  renderStudentBar();
-  updateStatusButtons();
-  redrawCanvas();
-  scrollActiveVideoIntoView(); // ← 新增這行：切換影片時自動捲動右側清單
-}
-
     document.getElementById('btnOpenExportTop').addEventListener('click', () => openExportModal(false));
     document.getElementById('btnOpenExportSide').addEventListener('click', () => openExportModal(false));
     document.getElementById('btnNextHeatTop').addEventListener('click', () => openExportModal(true));
@@ -1517,7 +1670,6 @@ function selectVideo(index) {
     document.getElementById('btnSelectFolderEmpty').addEventListener('click', () => folderInput.click());
     document.getElementById('btnAddMoreVideos').addEventListener('click', () => fileInput.click());
 
-    // Enhancement 3: Change Folder & Clear Playlist wiring
     document.getElementById('btnClearPlaylist').addEventListener('click', () => {
       if (videos.length === 0) return showToast('清單已經是空的');
       clearPlaylist(false);
@@ -1544,22 +1696,26 @@ function selectVideo(index) {
       if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
     });
 
-    // Enhancement 2: Collapse / Expand Playlist wiring
     document.getElementById('btnCollapsePlaylist').addEventListener('click', () => setPlaylistCollapsed(true));
     btnExpandPlaylistFloating.addEventListener('click', () => setPlaylistCollapsed(false));
 
     document.getElementById('btnPrevVideo').addEventListener('click', () => selectVideo(currentIndex - 1));
     document.getElementById('btnNextVideo').addEventListener('click', () => selectVideo(currentIndex + 1));
     document.getElementById('btnPlayPause').addEventListener('click', togglePlay);
-    document.getElementById('btnPrevFrame').addEventListener('click', () => stepFrames(eShift(-1)));
+    document.getElementById('btnPrevFrame').addEventListener('click', () => stepFrames(-1));
     document.getElementById('btnNextFrame').addEventListener('click', () => stepFrames(1));
     document.getElementById('btnBack10').addEventListener('click', () => stepFrames(-10));
     document.getElementById('btnFwd10').addEventListener('click', () => stepFrames(10));
     document.getElementById('btnResetZoom').addEventListener('click', () => resetZoom(true));
-    document.getElementById('sortSelect').addEventListener('change', (e) => sortVideos(e.target.value));
-    document.getElementById('fpsSelect').addEventListener('change', (e) => fps = Number(e.target.value));
+    document.getElementById('sortSelect').addEventListener('change', (e) => { sortVideos(e.target.value); e.target.blur(); });
+    document.getElementById('fpsSelect').addEventListener('change', (e) => { fps = Number(e.target.value); e.target.blur(); });
 
-    function eShift(n) { return n; }
+    // Windows focus fix: release button focus after mouse click
+    document.addEventListener('mouseup', (e) => {
+      if (e.target.closest('button')) {
+        setTimeout(() => document.activeElement?.blur(), 0);
+      }
+    });
 
     document.getElementById('btnMute').addEventListener('click', () => {
       videoPlayer.muted = !videoPlayer.muted;
@@ -1618,75 +1774,6 @@ function selectVideo(index) {
       redrawCanvas();
     }
 
-    const projChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('kookreplay_projection_v1') : null;
-let projectionWin = null;
-
-function renderProjectionHtml() {
-  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>KookReplay 投影輸出</title>
-    <style>html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
-    #stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:center}
-    video,canvas{position:absolute;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
-    #fsBtn{position:fixed;right:16px;bottom:16px;z-index:10;padding:10px 16px;border-radius:10px;border:1px solid #2dd4bf;background:#111e21;color:#2dd4bf;font:600 13px sans-serif;cursor:pointer}
-    .hidden-ui #fsBtn{display:none}</style></head><body>
-    <div id="stage"><video id="pVideo" muted playsinline></video><canvas id="pCanvas"></canvas></div>
-    <button id="fsBtn" onclick="document.documentElement.requestFullscreen?.()">全螢幕（外接螢幕）</button>
-    <script>
-      const pVideo = document.getElementById('pVideo'), pCanvas = document.getElementById('pCanvas'), stage = document.getElementById('stage');
-      const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('kookreplay_projection_v1') : null;
-      document.addEventListener('fullscreenchange', () => document.body.classList.toggle('hidden-ui', !!document.fullscreenElement));
-      ch && (ch.onmessage = ({ data }) => {
-        if (data.type === 'sync') {
-          if (data.src && pVideo.src !== data.src) pVideo.src = data.src;
-          pVideo.playbackRate = data.rate || 1;
-          if (Math.abs(pVideo.currentTime - data.time) > 0.15) pVideo.currentTime = data.time;
-          data.paused ? pVideo.pause() : pVideo.play().catch(()=>{});
-          stage.style.transform = \`translate(\${data.panX}px,\${data.panY}px) scale(\${data.zoom})\`;
-        } else if (data.type === 'drawings') {
-          pCanvas.width = data.w; pCanvas.height = data.h;
-          const c = pCanvas.getContext('2d'); c.clearRect(0,0,pCanvas.width,pCanvas.height);
-          const img = new Image(); img.onload = () => c.drawImage(img,0,0); img.src = data.dataUrl;
-        }
-      });
-    <\/script></body></html>`;
-}
-
-function pushProjectionState() {
-  if (!projChannel) return;
-  const v = videos[currentIndex];
-  projChannel.postMessage({
-    type: 'sync',
-    src: v ? v.url : '',
-    time: videoPlayer.currentTime || 0,
-    paused: videoPlayer.paused,
-    rate: videoPlayer.playbackRate || 1,
-    zoom, panX, panY
-  });
-  if (drawCanvas.width && drawCanvas.height) {
-    projChannel.postMessage({
-      type: 'drawings',
-      w: drawCanvas.width,
-      h: drawCanvas.height,
-      dataUrl: drawCanvas.toDataURL('image/png')
-    });
-  }
-}
-
-document.getElementById('btnOpenProjection').addEventListener('click', () => {
-  projectionWin = window.open('', 'KookReplayDisplay', 'popup=yes,width=1280,height=720');
-  if (!projectionWin) return showToast('投影視窗被瀏覽器攔截，請允許彈出視窗');
-  projectionWin.document.open();
-  projectionWin.document.write(renderProjectionHtml());
-  projectionWin.document.close();
-  setTimeout(pushProjectionState, 250);
-  showToast('已開啟投影視窗，請拖曳至外接螢幕並點全螢幕');
-});
-
-['play','pause','timeupdate','seeked','ratechange'].forEach(ev => videoPlayer.addEventListener(ev, pushProjectionState));
-const _origRedraw = redrawCanvas;
-redrawCanvas = function() { _origRedraw(); pushProjectionState(); };
-const _origApply = applyTransform;
-applyTransform = function() { _origApply(); pushProjectionState(); };
-
     document.querySelectorAll('.tool-btn').forEach(btn => {
       btn.addEventListener('click', () => selectTool(btn.dataset.tool));
     });
@@ -1707,6 +1794,7 @@ applyTransform = function() { _origApply(); pushProjectionState(); };
       if (currentIndex >= 0 && videos[currentIndex].drawings.length > 0) {
         videos[currentIndex].drawings.pop();
         redrawCanvas();
+        sendProjectionDrawings();
         showToast('已復原上一筆標註');
       }
     }
@@ -1717,18 +1805,20 @@ applyTransform = function() { _origApply(); pushProjectionState(); };
         videos[currentIndex].drawings = [];
         anglePoints = [];
         redrawCanvas();
+        sendProjectionDrawings();
         showToast('已清除目前所有標註');
       }
     });
 
-    // Global Keyboard Shortcuts
+    // Global Keyboard Shortcuts (Windows focus-safe)
     window.addEventListener('keydown', (e) => {
       const activeEl = document.activeElement;
-const isTyping = activeEl && (
-  activeEl.tagName === 'TEXTAREA' ||
-  (activeEl.tagName === 'INPUT' && ['text', 'search', 'number', 'password', 'email'].includes(activeEl.type))
-);
-if (isTyping) return;
+      const isTyping = activeEl && (
+        activeEl.tagName === 'TEXTAREA' ||
+        (activeEl.tagName === 'INPUT' && ['text', 'search', 'number', 'password', 'email'].includes(activeEl.type))
+      );
+      if (isTyping) return;
+
       if (!studentModal.classList.contains('hidden') || !exportModal.classList.contains('hidden')) {
         if (e.key === 'Escape') {
           studentModal.classList.add('hidden');
@@ -1773,16 +1863,6 @@ if (isTyping) return;
         if (students[idx]) toggleStudentTag(students[idx].id);
       }
     });
-
-    // 防止 Windows 使用者操作完拉桿、下拉選單或按鈕後，方向鍵與空白鍵被原元件劫持
-timelineSlider.addEventListener('change', () => timelineSlider.blur());
-document.getElementById('fpsSelect').addEventListener('change', (e) => e.target.blur());
-document.getElementById('sortSelect').addEventListener('change', (e) => e.target.blur());
-document.addEventListener('mouseup', (e) => {
-  if (e.target.closest('button')) {
-    setTimeout(() => document.activeElement?.blur(), 0);
-  }
-});
 
     drawCanvas.classList.add('canvas-cursor-grab');
   </script>
